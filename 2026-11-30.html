@@ -1,0 +1,434 @@
+<title>Knowledge Brief 2026-11-30</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>KNOWLEDGE BRIEF</span>
+      <span>2026-11-30 · 22:00</span>
+    </div>
+    <h1 class="headline">&ldquo;연결됐다&rdquo;와 &ldquo;통신된다&rdquo; 사이에는 악수 네 번이 있다</h1>
+    <p class="subhead">오늘 조사한 것 중 <b>지금 당신에게 학습 가치가 있다고 판단한 것</b>만 남겼습니다. 나머지는 이미 아는 내용이거나 가치가 낮아 걸러냈습니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">네트워크 · 오늘의 핵심</span>
+      <span class="tag">직접 겪은 사건으로 다시 읽기</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+
+    <h2 class="item-title">연결은 됐는데 응답이 없을 때: TLS 악수가 어디서 멈췄는지 읽는 법</h2>
+
+    <p class="section-label">WHAT</p>
+    <p>HTTPS 요청은 바로 서버로 가지 않습니다. 그 앞에 TLS 핸드셰이크라는 악수가 먼저 있습니다. TCP 연결이 성공해도 이 악수가 끝나지 않으면 통신은 시작되지 않습니다.</p>
+    <p>악수는 네 단계로 나눠 볼 수 있습니다.</p>
+    <ul>
+      <li>1단계: 클라이언트가 쓸 수 있는 암호 방식, 접속할 서버 이름, 쓸 규약 목록(ALPN)을 보냅니다.</li>
+      <li>2단계: 서버가 그중 하나를 고르고 인증서를 보냅니다.</li>
+      <li>3단계: 클라이언트가 인증서의 발급기관, 주소, 유효기간을 확인합니다.</li>
+      <li>4단계: 양쪽이 세션 키를 만들어 이후 대화를 암호화합니다.</li>
+    </ul>
+
+    <p class="section-label">WHY</p>
+    <p>&ldquo;연결은 됐는데 응답이 없다&rdquo;는 증상은 가장 헷갈립니다. 서버가 느린 것처럼 보이지만 요청이 서버에 닿지도 않았을 수 있습니다.</p>
+    <p>단계마다 증상이 다릅니다. 인증서 문제는 대개 바로 오류가 납니다. 규약 목록이 서로 맞지 않으면 거절되거나 멈춘 것처럼 보입니다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 170" role="img" aria-label="TCP 연결 뒤 TLS 악수 네 단계를 거쳐야 HTTP 요청이 시작되는 흐름">
+        <rect x="10" y="55" width="100" height="50" rx="3" fill="none" stroke="currentColor"/>
+        <text x="60" y="85" text-anchor="middle" font-size="13">TCP 연결</text>
+        <line x1="110" y1="80" x2="135" y2="80" stroke="currentColor"/>
+        <g class="accent"><rect x="135" y="30" width="340" height="100" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="305" y="50" text-anchor="middle" font-size="12">TLS 악수</text>
+        <text x="185" y="85" text-anchor="middle" font-size="12">① 인사</text>
+        <text x="255" y="85" text-anchor="middle" font-size="12">② 인증서</text>
+        <text x="330" y="85" text-anchor="middle" font-size="12">③ 확인</text>
+        <text x="410" y="85" text-anchor="middle" font-size="12">④ 키 합의</text>
+        <text x="305" y="115" text-anchor="middle" font-size="11">여기서 멈추면 요청은 아직 서버에 가지 않았다</text></g>
+        <line x1="475" y1="80" x2="500" y2="80" stroke="currentColor"/>
+        <rect x="500" y="55" width="130" height="50" rx="3" fill="none" stroke="currentColor"/>
+        <text x="565" y="85" text-anchor="middle" font-size="13">HTTP 요청</text>
+      </svg>
+      <figcaption>TCP가 연결돼도 악수 네 단계가 끝나야 진짜 요청이 갑니다.</figcaption>
+    </figure>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 이 장면을 이미 겪었습니다. APNs 서버를 옮길 때 HTTP/2 협상이 맞지 않아 악수가 멈춘 적이 있었습니다.</p>
+      <p>그때는 서버가 죽은 것처럼 보였습니다. 실제로는 1단계, 어떤 규약으로 대화할지 정하는 자리에서 막혀 있었습니다.</p>
+      <p>야간 실행의 단계 기록과도 이어집니다. 게시가 시간 초과로 끝나면 &ldquo;알 수 없음&rdquo;으로 남기는 규칙이 있습니다. 여기에 한 줄을 더할 수 있습니다.</p>
+      <ul>
+        <li>악수 단계에서 멈췄다면 요청이 서버에 닿지 않았을 가능성이 큽니다. 다시 시도해도 비교적 안전합니다.</li>
+        <li>요청을 보낸 뒤 멈췄다면 이미 처리됐을 수 있습니다. 다시 보내기 전에 결과부터 조회합니다.</li>
+      </ul>
+      <p>직접 볼 수도 있습니다. OpenSSL의 <code>s_client</code> 명령에 서버 주소와 규약 목록을 넣으면 악수가 어디까지 갔는지 찍힙니다. 추측이 아니라 관찰로 나눌 수 있습니다.</p>
+      <p><b>예측 과제:</b> 같은 서버에 터미널 명령으로는 접속되는데 내가 만든 프로그램만 멈춥니다. 가장 먼저 볼 곳은 어디일까요? 프로그램이 내미는 규약 목록과 암호 방식이 서버와 맞는지가 첫 후보입니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>이론을 더 읽을 필요는 없습니다. 다음에 &ldquo;연결은 됐는데 응답이 없다&rdquo;를 만나면 몇 단계에서 멈췄는지를 먼저 한 줄로 적어 보세요.</p>
+    <p>수강생이 &ldquo;회사 인터넷에서만 AI 도구가 안 열려요&rdquo;라고 물을 때도 쓸 수 있습니다. 흔한 원인 중 하나는 회사 보안 장비가 중간에서 인증서를 바꿔 끼우는 경우이고, 이때는 3단계 확인에서 실패합니다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>TLS 핸드셰이크는 HTTP 요청 전에 지원 암호 방식과 ALPN 등을 주고받고, 서버 인증서 확인과 세션 키 생성까지 네 단계로 진행된다.</li>
+        <li>TCP 연결이 되어도 핸드셰이크가 끝나지 않으면 통신이 시작되지 않으므로, 연결은 됐지만 응답이 없는 증상은 2~4단계 문제일 수 있다.</li>
+        <li>인증서 문제는 보통 즉시 오류로 드러나고, 프로토콜 협상 불일치는 거절이나 멈춤으로 나타나며, openssl s_client로 단계별 진행을 직접 확인할 수 있다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>핸드셰이크</dt>
+        <dd>암호화 통신을 시작하기 전에 클라이언트와 서버가 지원 방식과 인증서를 주고받아 연결 조건을 맞추는 초기 절차다.</dd>
+        <dt>ALPN</dt>
+        <dd>TLS 연결 중 HTTP/2나 HTTP/1.1 같은 애플리케이션 프로토콜을 골라 합의하는 확장 기능이다.</dd>
+        <dt>세션 키</dt>
+        <dd>핸드셰이크 과정에서 양쪽이 함께 만들어, 이후 데이터를 암호화하고 복호화하는 데 쓰는 대칭 키다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <footer class="status">
+    <span>오늘 조사 후 신규 뉴스 0건 · 레이더 0건 · 날짜 확인 가능한 변화 없음</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
