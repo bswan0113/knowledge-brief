@@ -1,0 +1,429 @@
+<title>과 favicon(📡)은 매일 동일한 형식 유지: "Knowledge Brief 2026-11-30 (밤)"
+  - 톤/구조/CSS 토큰은 그대로 유지한다. 색상·폰트를 매일 새로 고르지 않는다 — 이게 이 브리프의 고정 비주얼 아이덴티티다.
+  - 이 페이지에 들어가는 **모든 텍스트**(태그·제목·WHAT/WHY/FOR YOU/LEARN·3줄 요약·용어 해설·레이더·푸터)는
+    GUIDE.md § Output Policy의 어휘·문장 규칙을 따른다 — knowledge_profile.md/knowledge_log.md의 내부 키
+    (dotted path, confirmed_known 같은 state label, P0/P1, fast_moving 등)를 사용자에게 그대로 노출하지 않는다.
+    한 문장 60자 안팎·120자 상한, 한 문단 3~4문장. 구조가 있으면 <ul>로 뽑는다.
+  - "3줄 요약"(<div class="addendum"><ol class="tri-summary">)은 뉴스 항목마다 항상 포함(GUIDE.md 모드 A 6.5 — 전용 서브에이전트 결과, 개인화하지 않은 중립 요약 3줄).
+  - "용어 해설"(<dl class="glossary">)은 그 항목에 실제로 생소할 만한 용어가 있을 때만 포함 — 없으면 그 <div class="addendum"> 전체를 생략한다. 이미 사용자가 아는 용어는 넣지 않는다.
+  - "레이더"(<section class="radar">)는 본 브리프를 통과하지 못한 항목 중 "실재하는 변화"를 한 줄씩 싣는 별도 인지 채널이다(GUIDE.md 모드 A 6.7). 분량 상한 없음. 실을 게 없으면 섹션 전체를 생략한다. 본 브리프 항목과 절대 섞지 않는다.
+-->
+<title>Knowledge Brief 2026-11-30 (밤)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow"><span>KNOWLEDGE BRIEF</span><span>2026-11-30 · 22:00</span></div>
+    <h1 class="headline">모델은 글자가 아니라 조각을 읽는다</h1>
+    <p class="subhead">오늘 조사한 것 중 <b>날짜가 확인되는 새 소식은 없었습니다.</b> 대신 수강생이 가장 먼저 묻는 질문 하나를 짚었습니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">언어 모델 기초 · 오늘의 핵심</span>
+      <span class="tag">내부 정리</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+    <h2 class="item-title">토큰은 글자가 아니라 조각이다: 한국어가 비싸고 한도가 빨리 차는 이유</h2>
+
+    <p class="section-label">WHAT</p>
+    <p>수강생은 "왜 한국어가 더 비싸요"와 "왜 글자 수가 아니라 토큰이에요"를 자주 묻습니다. 두 질문의 답은 같습니다. 모델은 글자를 읽지 않습니다. 글을 조각으로 자르고, 조각마다 번호를 붙여 읽습니다. 그 조각이 토큰입니다.</p>
+    <p>자르는 규칙은 모델을 만들 때 정해집니다. 자주 나오는 덩어리일수록 한 조각으로 묶입니다. 같은 뜻이어도 한국어는 대체로 영어보다 조각이 더 많이 나옵니다. 정확한 비율은 모델마다 다릅니다.</p>
+
+    <p class="section-label">WHY</p>
+    <ul>
+      <li>요금은 글자 수가 아니라 토큰 수로 셉니다.</li>
+      <li>한 번에 읽을 수 있는 분량의 한도도 토큰 수로 셉니다.</li>
+      <li>단어 속 알파벳 개수를 묻는 질문에서 모델이 틀리기 쉽습니다. 모델이 보는 단위가 글자가 아니기 때문입니다.</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 170" role="img" aria-label="글이 조각으로 잘리고 번호로 바뀐 뒤 모델에 들어가는 흐름">
+        <text x="20" y="30" font-size="13">입력 글</text>
+        <rect x="20" y="42" width="170" height="36" fill="none" stroke="currentColor"/>
+        <text x="32" y="65" font-size="13">안녕하세요 반갑습니다</text>
+        <text x="230" y="30" font-size="13">조각(토큰)으로 자름</text>
+        <rect x="230" y="42" width="60" height="36" fill="none" stroke="currentColor"/><text x="240" y="65" font-size="12">안녕</text>
+        <rect x="294" y="42" width="60" height="36" fill="none" stroke="currentColor"/><text x="304" y="65" font-size="12">하세요</text>
+        <rect x="358" y="42" width="60" height="36" fill="none" stroke="currentColor"/><text x="368" y="65" font-size="12">반갑</text>
+        <rect x="422" y="42" width="60" height="36" fill="none" stroke="currentColor"/><text x="432" y="65" font-size="12">습니다</text>
+        <text x="230" y="110" font-size="13">조각마다 번호 붙임</text>
+        <g class="accent"><text x="248" y="140" font-size="13" fill="currentColor">#1</text><text x="312" y="140" font-size="13" fill="currentColor">#2</text><text x="376" y="140" font-size="13" fill="currentColor">#3</text><text x="440" y="140" font-size="13" fill="currentColor">#4</text></g>
+        <text x="510" y="65" font-size="13">→ 모델</text>
+        <text x="510" y="140" font-size="12">비용·한도 = 개수</text>
+      </svg>
+      <figcaption>조각 나누기는 설명용 가상 예시입니다. 실제 조각 경계는 모델마다 다릅니다.</figcaption>
+    </figure>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 모델이 매 호출마다 그 호출에 실린 글만 읽는다는 것을 이미 설명할 수 있습니다. 그 "실린 글"의 크기를 재는 단위가 토큰입니다.</p>
+      <ul>
+        <li>야간 브리프가 큰 기록 파일을 통째로 싣지 않고 필요한 부분만 읽는 이유는, 실을 수 있는 분량에 끝이 있기 때문입니다.</li>
+        <li>강의에서 "자료를 얼마나 넣어도 되나요"라는 질문은 글자 수가 아니라 조각 수로 답해야 합니다.</li>
+        <li>한국어 자료는 같은 쪽수라도 한도를 더 빨리 씁니다.</li>
+      </ul>
+      <p>예측 하나. "안녕하세요"와 "Hello" 중 어느 쪽이 조각을 더 많이 쓸까요? 대체로 "안녕하세요" 쪽이 많습니다. 직접 세어 보면 확실합니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>원리는 오래 가는 기초입니다. 모델별 조각 수는 바뀌므로 숫자는 외우지 말고, 필요할 때 해당 모델의 토큰 계산 도구로 세어 보면 됩니다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>언어 모델은 글자 대신 '토큰'이라는 조각으로 글을 잘라 번호로 바꿔 읽으며, 조각 사전은 모델을 만들 때 정해진다.</li>
+        <li>자주 나오는 덩어리일수록 한 조각으로 묶이고, 비용·컨텍스트·출력 한도는 모두 글자 수가 아니라 토큰 수로 센다.</li>
+        <li>같은 뜻이라도 언어와 모델에 따라 토큰 수가 달라 한국어는 보통 영어보다 많으며, 글자 수 세기에서 틀리기 쉬운 이유도 조각을 보기 때문이다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>토큰</dt><dd>모델이 글을 읽고 쓰는 최소 단위인 조각입니다. 비용과 입력·출력 한도를 셀 때 이 단위를 씁니다.</dd>
+        <dt>토크나이저</dt><dd>글을 어떤 기준으로 토큰 조각에 나눌지 정한 규칙입니다. 모델을 만들 때 정해집니다.</dd>
+        <dt>컨텍스트 윈도우</dt><dd>모델이 한 번에 다룰 수 있는 입력과 출력을 합친 토큰 분량의 상한입니다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <footer class="status">
+    <span>오늘 조사 후 새 소식 0건 · 레이더 0건 · 기초 설명 1건</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
