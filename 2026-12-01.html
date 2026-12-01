@@ -1,0 +1,436 @@
+<title>과 favicon(📡)은 매일 동일한 형식 유지: "Knowledge Brief 2026-12-01"
+  - 톤/구조/CSS 토큰은 그대로 유지한다. 색상·폰트를 매일 새로 고르지 않는다 — 이게 이 브리프의 고정 비주얼 아이덴티티다.
+  - 이 페이지에 들어가는 **모든 텍스트**(태그·제목·WHAT/WHY/FOR YOU/LEARN·3줄 요약·용어 해설·레이더·푸터)는
+    GUIDE.md § Output Policy의 어휘·문장 규칙을 따른다 — knowledge_profile.md/knowledge_log.md의 내부 키
+    (dotted path, confirmed_known 같은 state label, P0/P1, fast_moving 등)를 사용자에게 그대로 노출하지 않는다.
+    한 문장 60자 안팎·120자 상한, 한 문단 3~4문장. 구조가 있으면 <ul>로 뽑는다.
+  - "3줄 요약"(<div class="addendum"><ol class="tri-summary">)은 뉴스 항목마다 항상 포함(GUIDE.md 모드 A 6.5 — 전용 서브에이전트 결과, 개인화하지 않은 중립 요약 3줄).
+  - "용어 해설"(<dl class="glossary">)은 그 항목에 실제로 생소할 만한 용어가 있을 때만 포함 — 없으면 그 <div class="addendum"> 전체를 생략한다. 이미 사용자가 아는 용어는 넣지 않는다.
+  - "레이더"(<section class="radar">)는 본 브리프를 통과하지 못한 항목 중 "실재하는 변화"를 한 줄씩 싣는 별도 인지 채널이다(GUIDE.md 모드 A 6.7). 분량 상한 없음. 실을 게 없으면 섹션 전체를 생략한다. 본 브리프 항목과 절대 섞지 않는다.
+-->
+<title>Knowledge Brief 2026-12-01</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>KNOWLEDGE BRIEF</span>
+      <span>2026-12-01 · 22:00</span>
+    </div>
+    <h1 class="headline">막을 것을 적을까, 허용할 것만 적을까</h1>
+    <p class="subhead">오늘 조사한 것 중 <b>지금 당신에게 학습 가치가 있다고 판단한 것</b>만 남겼습니다. 나머지는 이미 아는 내용이거나 가치가 낮아 걸러냈습니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">에이전트 통제 · 오늘의 핵심</span>
+      <span class="tag">설계 원칙</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+
+    <h2 class="item-title">규칙의 위치가 맞아도 빈틈은 남는다: 금지 목록과 허용 목록</h2>
+
+    <p class="section-label">WHAT</p>
+    <p>에이전트의 권한 규칙은 두 방식으로 쓸 수 있다. 하나는 막을 것을 나열하는 금지 목록이다. 다른 하나는 허용할 것만 나열하는 허용 목록이다.</p>
+    <p>두 방식의 차이는 목록에 없는 경우를 어떻게 다루느냐다.</p>
+    <ul>
+      <li>금지 목록: 목록에 없으면 통과한다. 기본값이 열림이다.</li>
+      <li>허용 목록: 목록에 없으면 막힌다. 기본값이 닫힘이다.</li>
+    </ul>
+
+    <p class="section-label">WHY</p>
+    <p>우회 방법은 계속 새로 나온다. 금지 목록은 새 방법이 나올 때마다 누군가 목록에 추가해야 막힌다. 그 전까지는 구멍이 열려 있다.</p>
+    <p>허용 목록은 새 방법이 나와도 일단 막는다. 사고가 났을 때 피해 범위도 허용한 항목 안으로 제한된다.</p>
+    <p>다만 허용 항목 하나가 너무 넓으면 그 안에서 다시 구멍이 생긴다. 파이썬 실행을 통째로 허용하면 파이썬으로 할 수 있는 모든 일이 허용된 셈이다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 170" role="img" aria-label="금지 목록은 목록 밖 요청이 통과하고, 허용 목록은 목록 밖 요청이 막히는 모습">
+        <text x="20" y="24" font-size="13">금지 목록 (기본 열림)</text>
+        <rect x="20" y="36" width="120" height="34" fill="none" stroke="currentColor"/>
+        <text x="32" y="58" font-size="12">목록 안: 막힘</text>
+        <rect x="160" y="36" width="140" height="34" fill="none" stroke="currentColor" class="accent"/>
+        <text x="172" y="58" font-size="12" class="accent">목록 밖: 통과</text>
+        <text x="20" y="108" font-size="13">허용 목록 (기본 닫힘)</text>
+        <rect x="20" y="120" width="120" height="34" fill="none" stroke="currentColor"/>
+        <text x="32" y="142" font-size="12">목록 안: 통과</text>
+        <rect x="160" y="120" width="140" height="34" fill="none" stroke="currentColor" class="accent"/>
+        <text x="172" y="142" font-size="12" class="accent">목록 밖: 막힘</text>
+        <text x="340" y="58" font-size="12">새 우회 방법은 여기로 샌다</text>
+        <text x="340" y="142" font-size="12">새 우회 방법도 일단 막힌다</text>
+      </svg>
+      <figcaption>목록에 없는 요청을 어떻게 다루느냐가 두 방식의 차이다.</figcaption>
+    </figure>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 이미 강제 지점이 놓일 위치를 스스로 도출했다. 통제 대상의 쓰기 권한 밖에 있어야 하고, 실행 경로 위에 있어야 한다.</p>
+      <p>9월에는 위험 키워드 필터가 이 두 조건을 통과해도 새는 이유를 직접 설명했다. 위치가 맞는 것과 빈틈이 없는 것은 다른 문제라는 뜻이다.</p>
+      <p>오늘 내용은 그 둘째 문제의 답이다. 빈틈을 줄이는 방법은 규칙을 더 많이 쓰는 것이 아니라 기본값을 닫힘으로 바꾸는 것이다.</p>
+      <p>야간 브리프 자동화가 이미 이 구조다. 필요한 도구만 허용하고 나머지는 자동 거부된다. 다만 파이썬 명령을 통째로 허용한 항목이 있다면 그 항목이 어디까지 열어 두는지 점검할 만하다.</p>
+      <p>예측 과제: 허용 목록에 "파이썬 실행"이 들어 있다. 이 항목으로 에이전트가 할 수 있는 일 중 가장 위험한 것은 무엇일까.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>수강생에게 설명할 한 문장은 이렇다. "하면 안 되는 일을 다 적을 수는 없으니, 해도 되는 일만 적고 나머지는 닫아 둔다." 원칙 자체는 오래 가는 기초라서 지금 깊이 파고들 필요는 없다. 허용 항목을 좁게 쓰는 감각만 가져가면 된다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>금지 목록은 목록에 없는 새 우회 방법도 통과시켜 구멍이 열린 채 시작한다.</li>
+        <li>허용 목록은 목록 밖이 기본 차단이지만, 항목이 넓으면 그 안에서 구멍이 다시 생긴다.</li>
+        <li>허용 항목은 좁게 쓰고 정기적으로 점검해야 하며, 규칙의 빈틈은 규칙의 위치와 별개 문제다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>fail-closed / fail-open</dt>
+        <dd>규칙이 판단하지 못했거나 오류가 났을 때 차단하면 fail-closed, 통과시키면 fail-open이다. 보안에서는 보통 fail-closed를 안전한 기본값으로 본다.</dd>
+        <dt>최소 권한 원칙</dt>
+        <dd>업무에 꼭 필요한 권한만 주고 나머지는 주지 않는 원칙이다. 권한이 넓을수록 사고 때 피해 범위가 커진다.</dd>
+        <dt>커버리지</dt>
+        <dd>규칙이 막아야 할 상황 중 얼마나 많은 경우를 덮는지를 뜻한다. 규칙 수가 많아도 빠지는 경우가 있으면 커버리지가 낮다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <footer class="status">
+    <span>오늘 조사 후 새 소식 0건 · 정규 학습 항목 1건 · 레이더 0건</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
