@@ -1,0 +1,437 @@
+<title>과 favicon(📡)은 매일 동일한 형식 유지: "Knowledge Brief 2026-12-02"
+  - 톤/구조/CSS 토큰은 그대로 유지한다. 색상·폰트를 매일 새로 고르지 않는다 — 이게 이 브리프의 고정 비주얼 아이덴티티다.
+  - 이 페이지에 들어가는 **모든 텍스트**(태그·제목·WHAT/WHY/FOR YOU/LEARN·3줄 요약·용어 해설·레이더·푸터)는
+    GUIDE.md § Output Policy의 어휘·문장 규칙을 따른다 — knowledge_profile.md/knowledge_log.md의 내부 키
+    (dotted path, confirmed_known 같은 state label, P0/P1, fast_moving 등)를 사용자에게 그대로 노출하지 않는다.
+    한 문장 60자 안팎·120자 상한, 한 문단 3~4문장. 구조가 있으면 <ul>로 뽑는다.
+  - "3줄 요약"(<div class="addendum"><ol class="tri-summary">)은 뉴스 항목마다 항상 포함(GUIDE.md 모드 A 6.5 — 전용 서브에이전트 결과, 개인화하지 않은 중립 요약 3줄).
+  - "용어 해설"(<dl class="glossary">)은 그 항목에 실제로 생소할 만한 용어가 있을 때만 포함 — 없으면 그 <div class="addendum"> 전체를 생략한다. 이미 사용자가 아는 용어는 넣지 않는다.
+  - "레이더"(<section class="radar">)는 본 브리프를 통과하지 못한 항목 중 "실재하는 변화"를 한 줄씩 싣는 별도 인지 채널이다(GUIDE.md 모드 A 6.7). 분량 상한 없음. 실을 게 없으면 섹션 전체를 생략한다. 본 브리프 항목과 절대 섞지 않는다.
+-->
+<title>Knowledge Brief 2026-12-02</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>KNOWLEDGE BRIEF</span>
+      <span>2026-12-02 · 22:00</span>
+    </div>
+    <h1 class="headline">30초 멈췄다 실패했다면, 그 30초가 단서다</h1>
+    <p class="subhead">오늘 조사한 것 중 <b>지금 당신에게 학습 가치가 있다고 판단한 것</b>만 남겼습니다. 나머지는 이미 아는 내용이거나 가치가 낮아 걸러냈습니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">장애 대응 · 오늘의 핵심</span>
+      <span class="tag">설계 원칙</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+
+    <h2 class="item-title">서버가 살아 있는지 묻기 전에, 몇 초에 실패했는지 묻는다</h2>
+
+    <p class="section-label">WHAT</p>
+    <p>호출이 한참 멈췄다가 실패하면 보통 서버가 살아 있는지부터 확인한다. 하지만 실패 시간이 30초나 60초처럼 딱 떨어지면 다른 가능성이 커진다.</p>
+    <p>누군가 정해 둔 대기 한도(타임아웃)가 끝났다는 신호일 수 있다. 서버 고장과는 다른 문제다.</p>
+    <ul>
+      <li>한도는 호출하는 프로그램, 중간 전달 장비, 서버에 각각 있다.</li>
+      <li>그중 가장 짧은 한도가 먼저 끝나면서 실패가 난다.</li>
+      <li>연결을 맺는 한도, 응답을 기다리는 한도, 전체 작업 한도로도 나뉜다.</li>
+    </ul>
+
+    <p class="section-label">WHY</p>
+    <p>실패 시간은 어디서 끊겼는지 알려 주는 가장 싼 단서다. 연결 한도에서 끝났다면 요청이 서버에 닿지도 않았을 가능성이 높다.</p>
+    <p>응답 한도에서 끝났다면 요청은 닿았을 수 있다. 서버가 일을 끝냈는데 응답만 늦은 경우도 있다.</p>
+    <p>타임아웃은 서버가 처리했는지 알려 주지 않는다. 그래서 바로 다시 보내면 같은 일이 두 번 처리될 수 있다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 170" role="img" aria-label="호출 프로그램, 중간 장비, 서버가 각자 대기 한도를 가지며 가장 짧은 한도에서 실패가 나는 모습">
+        <rect x="20" y="40" width="130" height="40" fill="none" stroke="currentColor"/>
+        <text x="32" y="64" font-size="12">호출 프로그램</text>
+        <rect x="255" y="40" width="130" height="40" fill="none" stroke="currentColor" class="accent"/>
+        <text x="272" y="64" font-size="12" class="accent">중간 장비</text>
+        <rect x="490" y="40" width="130" height="40" fill="none" stroke="currentColor"/>
+        <text x="528" y="64" font-size="12">서버</text>
+        <line x1="150" y1="60" x2="255" y2="60" stroke="currentColor"/>
+        <line x1="385" y1="60" x2="490" y2="60" stroke="currentColor"/>
+        <text x="30" y="110" font-size="12">한도 60초</text>
+        <text x="265" y="110" font-size="12" class="accent">한도 30초</text>
+        <text x="500" y="110" font-size="12">한도 120초</text>
+        <text x="20" y="150" font-size="12">가장 짧은 30초에서 끊긴다. 서버가 처리했는지는 이 실패만으로 모른다.</text>
+      </svg>
+      <figcaption>세 곳 중 가장 짧은 한도가 실패 시간을 정한다.</figcaption>
+    </figure>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>9월에 당신은 "API 호출이 30초 멈췄다 실패한다"는 상황을 진단했다. 서버가 살아 있는지 확인하는 쪽으로 풀었다.</p>
+      <p>30초라는 숫자 자체를 단서로 읽는 단계는 아직 나오지 않았다. 그 한도를 누가 정했는지도 묻지 않았다.</p>
+      <p>이미 아는 것과 연결하면 쉽다. 야간 브리프 감독기는 일정 시간 신호가 없으면 성공이 아니라 알 수 없음으로 기록한다. 카카오 응답이 사라졌을 때 재전송하지 않는 규칙도 같은 판단이다.</p>
+      <p>오늘 내용은 그 판단을 진단 순서로 바꾼 것이다. 첫째, 몇 초에 실패했나. 둘째, 그 숫자를 정한 곳은 어디인가. 셋째, 서버가 처리했는지는 조회로 확인한다.</p>
+      <p>예측 과제: 호출이 정확히 60초에 실패했고 서버 기록에는 그 요청이 없다. 어느 쪽의 한도가 끝났을까.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>수강생에게 설명할 한 문장은 이렇다. "정확히 떨어지는 실패 시간은 누군가 정한 기다림의 한도가 끝났다는 뜻일 수 있습니다." 개념은 오래 가는 기초라서 한도 종류를 외울 필요는 없다. 실패 시간을 먼저 보는 습관만 가져가면 된다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>요청이 멈췄다가 정확히 30초나 60초에 실패하면 서버 고장이 아니라 누군가 정해 둔 대기 한도가 끝난 신호일 수 있다.</li>
+        <li>한도는 호출 코드, 중간 프록시, 서버 등 여러 곳에 있으며 연결·응답·전체 한도로 나뉜다.</li>
+        <li>타임아웃은 서버가 요청을 처리했는지 알려 주지 않으므로, 재시도 전에 먼저 결과를 조회해야 한다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>게이트웨이</dt>
+        <dd>클라이언트와 최종 서버 사이에서 요청을 받아 뒤쪽 서버로 전달하는 중간 지점이다. 로드 밸런서나 API 관문이 이 역할을 한다.</dd>
+        <dt>연결 한도</dt>
+        <dd>클라이언트가 서버와 연결을 맺는 데 기다리는 최대 시간이다. 이 시간을 넘기면 요청 내용이 전달되기 전에 실패한다.</dd>
+        <dt>멱등 키</dt>
+        <dd>같은 요청을 여러 번 보내도 서버가 한 번만 처리하도록 요청마다 붙이는 고유 번호다. 재시도할 때 결제나 주문이 중복되는 것을 막는다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <footer class="status">
+    <span>오늘 조사 후 새 소식 0건 · 정규 학습 항목 1건 · 레이더 0건</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
