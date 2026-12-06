@@ -1,0 +1,437 @@
+<title>Knowledge Brief 2026-12-06</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>KNOWLEDGE BRIEF</span>
+      <span>2026-12-06 · 22:00</span>
+    </div>
+    <h1 class="headline">로그인했다는 것과 열어 봐도 된다는 것은 다른 이야기다</h1>
+    <p class="subhead">오늘 조사한 것 중 <b>지금 당신에게 학습 가치가 있다고 판단한 것</b>만 남겼습니다. 나머지는 이미 아는 내용이거나 가치가 낮아 걸러냈습니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">보안 · 오늘의 핵심</span>
+      <span class="tag">설계 원리</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+
+    <h2 class="item-title">인증은 누구인지 묻고, 인가는 해도 되는지 묻는다</h2>
+
+    <p class="section-label">WHY NOW</p>
+    <p>인증과 인가는 같이 붙어 다니는 단어라 한 덩어리로 기억하기 쉽습니다. 하지만 하는 일이 다릅니다. 이 둘이 섞이는 자리에서 실제 사고가 납니다.</p>
+    <p>AX 강의에서 수강생이 "로그인했는데 왜 막히나요"라고 물을 때도 이 구분이 답이 됩니다.</p>
+
+    <p class="section-label">WHY</p>
+    <p>인증은 신분 확인입니다. 로그인이 그 예입니다. 인가는 그 사람이 이 자료에 이 행동을 해도 되는지 판단하는 일입니다.</p>
+    <p>로그인에 성공해도 모든 데이터를 열 수 있는 것은 아닙니다. 인증은 문 앞의 신분증 검사이고, 인가는 방마다 달린 열쇠입니다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 190" role="img" aria-label="요청이 인증을 지나 인가에서 허용되는 흐름">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <rect x="20" y="40" width="100" height="46" rx="3" fill="none" stroke="currentColor"/>
+        <text x="70" y="68" font-size="13" text-anchor="middle">요청</text>
+        <rect x="190" y="40" width="130" height="46" rx="3" fill="none" stroke="currentColor"/>
+        <text x="255" y="60" font-size="13" text-anchor="middle">인증</text>
+        <text x="255" y="77" font-size="11" text-anchor="middle">누구인가</text>
+        <rect x="390" y="40" width="130" height="46" rx="3" fill="none" stroke="currentColor" class="accent"/>
+        <text x="455" y="60" font-size="13" text-anchor="middle" class="accent">인가</text>
+        <text x="455" y="77" font-size="11" text-anchor="middle" class="accent">이 자료에 해도 되는가</text>
+        <line x1="120" y1="63" x2="188" y2="63" stroke="currentColor" marker-end="url(#ar)"/>
+        <line x1="320" y1="63" x2="388" y2="63" stroke="currentColor" marker-end="url(#ar)"/>
+        <line x1="520" y1="63" x2="580" y2="63" stroke="currentColor" marker-end="url(#ar)"/>
+        <text x="585" y="67" font-size="12">허용</text>
+        <text x="390" y="130" font-size="12" class="accent">요청마다, 서버에서 한다 (버튼 숨김은 해당 없음)</text>
+      </svg>
+      <figcaption>인증을 통과한 요청도 자료마다 인가를 다시 거쳐야 한다.</figcaption>
+    </figure>
+
+    <p class="section-label">가장 흔한 사고</p>
+    <p>인증만 하고 인가를 빼먹는 경우입니다. 내 주문 페이지 주소에 주문 번호가 들어 있다고 해 봅시다. 그 번호를 하나 바꿨더니 남의 주문이 보입니다.</p>
+    <ul>
+      <li>로그인은 정상입니다.</li>
+      <li>서버는 이 사람이 그 주문의 주인인지 묻지 않았습니다.</li>
+      <li>이런 결함을 IDOR(객체 직접 참조 취약점)이라 부릅니다.</li>
+    </ul>
+    <p>그래서 인가 검사는 요청이 도착하는 서버에서 요청마다 해야 합니다. 화면에서 버튼을 숨기는 것은 인가가 아닙니다.</p>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 UI 숨김을 인가로 치지 않고, 서버단 검증이 필요하다는 점을 이미 즉답합니다. 이번 이야기는 그 판단을 한 칸 더 일반화한 것입니다. 질문이 "로그인했나"에서 "이 요청이 이 자료에 허용되나"로 바뀝니다.</p>
+      <p>에이전트가 도구를 부를 때도 질문이 둘로 갈립니다.</p>
+      <ul>
+        <li>이 호출은 누구의 자격으로 나가는가.</li>
+        <li>그 자격으로 이 호출을 허용해도 되는가.</li>
+      </ul>
+      <p>둘을 한 덩어리로 두면 사용자의 넓은 권한을 에이전트가 통째로 빌려 씁니다. 이를 혼동된 대리인 문제라고 부릅니다.</p>
+      <p>밤마다 도는 브리프 실행에도 같은 질문을 던질 수 있습니다. 이 실행은 어떤 자격으로 도는지, 그 자격으로 할 수 있는 일 중 실제로 허용한 것은 무엇인지입니다. 앞 질문에만 답이 있다면 그 자리가 구멍입니다.</p>
+      <p><b>예측 과제.</b> 에이전트에 읽기 전용 토큰을 줬는데, 다른 도구를 거쳐 쓰기 작업까지 일어났습니다. 막혀 있어야 했던 곳은 토큰일까요, 도구의 허용 목록일까요. 어느 쪽이 실제 인가 지점인지 먼저 답해 보세요.</p>
+      <p>강의에서는 "로그인했는데 왜 다른 사람 자료가 보이나요"가 좋은 예시입니다. 인증은 통과했지만 인가가 없었다고 답하면 됩니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>용어를 외울 필요는 없습니다. 새 기능을 볼 때 "누구인지"와 "해도 되는지"를 따로 찾아보는 습관이 핵심입니다. 둘 중 하나가 비어 있으면 그 자리를 먼저 의심하세요.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>인증은 사용자가 누구인지 확인하고, 인가는 그 사용자가 이 자원에 이 행동을 해도 되는지 판단한다.</li>
+        <li>로그인 성공이 곧 모든 데이터 접근을 뜻하지 않으며, 인가 검사를 빼면 주문 번호만 바꿔도 남의 주문이 열린다.</li>
+        <li>인가는 요청마다 서버에서 검사해야 하고 버튼 숨김은 인가가 아니며, AI 에이전트는 호출 자격과 허가를 따로 설계한다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>IDOR</dt>
+        <dd>요청에 담긴 객체 식별자(예: 주문 번호)를 바꿔 다른 사용자의 객체에 접근하는 취약점이다. 서버가 그 객체의 소유자가 요청자인지 확인하지 않을 때 생긴다.</dd>
+        <dt>혼동된 대리인(confused deputy)</dt>
+        <dd>권한이 더 큰 중간 서비스가 요청자를 대신해 행동하면서, 요청자가 갖지 않은 권한을 행사해 버리는 문제다. 요청자의 권한과 서비스 자신의 권한을 구분하지 않을 때 발생한다.</dd>
+        <dt>위임 토큰</dt>
+        <dd>사용자의 권한을 다른 서비스가 대신 행사할 수 있도록 발급하는 토큰이다. 서비스 자체 권한과 섞이면 혼동된 대리인 문제의 원인이 된다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <footer class="status">
+    <span>오늘 조사 후 새 소식 0건 · 정규 학습 1건 · 레이더 0건</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
