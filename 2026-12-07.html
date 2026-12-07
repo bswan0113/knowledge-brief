@@ -1,0 +1,459 @@
+<title>Knowledge Brief 2026-12-07</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>KNOWLEDGE BRIEF</span>
+      <span>2026-12-07 · 22:00</span>
+    </div>
+    <h1 class="headline">모델은 확률표를 만들고, 그다음 누군가 한 칸을 뽑는다</h1>
+    <p class="subhead">오늘은 새 소식 대신 <b>답이 매번 달라지는 진짜 이유</b> 하나를 다룹니다. 온도와 별개로 존재하는 &ldquo;뽑는 단계&rdquo;가 주제입니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">모델 원리 · 강의에서 자주 틀리는 곳</span>
+      <span class="tag">기초 보완</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+
+    <h2 class="item-title">같은 질문에 답이 달라지는 건 &ldquo;뽑는 단계&rdquo; 때문이다</h2>
+
+    <p class="section-label">WHY NOW</p>
+    <p>수강생이 가장 자주 묻는 질문이 있습니다. &ldquo;같은 프롬프트인데 왜 답이 매번 달라요?&rdquo; 이 질문에 정확히 답하려면 샘플링을 알아야 합니다.</p>
+    <p>그리고 에이전트의 재현성, 평가셋의 분산 문제도 같은 뿌리에서 나옵니다.</p>
+
+    <p class="section-label">무슨 일이 일어나는가</p>
+    <p>모델이 글자 하나(토큰)를 내놓는 과정은 두 단계입니다.</p>
+    <ul>
+      <li>1단계: 모델이 다음 후보 전체에 점수를 매겨 확률표를 만듭니다.</li>
+      <li>2단계: 그 표에서 실제로 하나를 뽑습니다. 이 단계가 샘플링입니다.</li>
+    </ul>
+    <p>2단계는 모델 안의 지식이 아니라 모델 바깥의 선택 규칙입니다. 같은 모델, 같은 표라도 규칙을 바꾸면 결과가 달라집니다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 210" role="img" aria-label="확률표가 온도 조정, 후보 절단, 추첨을 차례로 거치는 과정">
+        <g font-size="12" text-anchor="middle">
+          <rect x="10" y="40" width="130" height="110" rx="3" fill="none" stroke="currentColor"/>
+          <text x="75" y="30">모델이 만든 표</text>
+          <text x="75" y="72">A 60%</text>
+          <text x="75" y="92">B 30%</text>
+          <text x="75" y="112">C 6%</text>
+          <text x="75" y="132">D 3% · E 1%</text>
+
+          <rect x="170" y="40" width="130" height="110" rx="3" fill="none" stroke="currentColor"/>
+          <text x="235" y="30">온도: 비율 조정</text>
+          <text x="235" y="82">후보 5개 그대로</text>
+          <text x="235" y="104">뾰족하게 / 평평하게</text>
+          <text x="235" y="126">(개수는 안 변함)</text>
+
+          <g class="accent">
+            <rect x="330" y="40" width="130" height="110" rx="3" fill="none" stroke="currentColor"/>
+            <text x="395" y="30">top-p · top-k: 절단</text>
+            <text x="395" y="82">상위 후보만 남김</text>
+            <text x="395" y="104">나머지는 탈락</text>
+            <text x="395" y="126">(개수가 줄어듦)</text>
+          </g>
+
+          <rect x="490" y="40" width="140" height="110" rx="3" fill="none" stroke="currentColor"/>
+          <text x="560" y="30">추첨</text>
+          <text x="560" y="82">남은 후보 안에서</text>
+          <text x="560" y="104">확률대로 하나 뽑기</text>
+          <text x="560" y="126">(이게 매번 달라짐)</text>
+        </g>
+        <g stroke="currentColor" fill="none">
+          <path d="M142 95 H168 M302 95 H328 M462 95 H488"/>
+        </g>
+        <text x="320" y="190" font-size="12" text-anchor="middle">온도는 표의 모양을 바꾸고, top-p와 top-k는 표에서 사람을 내보낸다</text>
+      </svg>
+      <figcaption>많은 구현에서 이 순서로 진행됩니다. 온도로 모양을 바꾸고, 절단으로 후보를 줄이고, 마지막에 추첨합니다.</figcaption>
+    </figure>
+
+    <p class="section-label">뽑는 방식 네 가지</p>
+    <p>위의 표(A 60, B 30, C 6, D 3, E 1)로 비교해 봅니다.</p>
+    <ul>
+      <li>그리디: 항상 1등 A만 고릅니다. 추첨이 없어서 매번 같습니다.</li>
+      <li>온도: 표의 비율만 바꿉니다. 높이면 평평해져 C, D도 자주 뽑힙니다. 후보는 여전히 5개입니다.</li>
+      <li>top-k(k=2): 상위 2개 A, B만 남깁니다. 비율을 다시 맞추면 A 67%, B 33%입니다.</li>
+      <li>top-p(p=0.9): 위에서부터 합이 90%가 될 때까지만 남깁니다. A와 B로 90%가 채워지니 둘만 남습니다.</li>
+    </ul>
+    <p>핵심 차이는 후보 개수입니다. 온도는 개수를 건드리지 않고, top-k와 top-p는 개수를 줄입니다.</p>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 온도를 &ldquo;토큰을 탐색하는 분포를 조절하는 값&rdquo;이라고 답했습니다. 온도 0이면 A만 나올 것 같다는 추측도 방향이 맞았습니다.</p>
+      <p>남은 퍼즐은 한 칸입니다. 온도가 비율만 바꾼다면 낮은 후보를 실제로 없애는 건 누구일까요? 그 역할이 top-p와 top-k입니다.</p>
+      <p>이걸 알면 하네스 설계에서 두 가지가 바로 보입니다.</p>
+      <ul>
+        <li>평가셋을 한 번만 돌리면 운이 섞입니다. 추첨 단계가 있는 한 같은 입력도 여러 번 돌려 분산을 봐야 합니다.</li>
+        <li>온도를 0으로 내려도 호스팅 API는 출력이 조금씩 달라질 수 있습니다. 완전한 재현을 전제로 회귀 비교를 짜면 안 됩니다.</li>
+      </ul>
+      <p>AX 강의에서는 &ldquo;온도를 낮추면 이상한 답이 사라진다&rdquo;는 설명을 조심해야 합니다. 낮은 후보를 없애는 건 절단이고 온도는 비율을 바꿀 뿐입니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>이 주제는 오래 가는 기초라 용어 몇 개와 위의 그림만 가져가도 충분합니다. 다만 한 가지는 직접 예측해 보세요.</p>
+    <p><b>예측 문제:</b> 온도를 올린 뒤 top-p 0.9를 적용하면, 남는 후보 수는 온도가 낮을 때보다 늘어날까요, 줄어들까요? 이유까지 한 문장으로 생각해 두면 좋습니다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>같은 프롬프트에서 답이 매번 달라지는 이유는 모델이 만든 확률표에서 하나를 뽑는 추첨 단계에 있다.</li>
+        <li>모델은 다음 토큰 후보마다 점수를 매겨 확률표를 만들고, 별도의 선택 규칙이 그중 하나를 고른다. 같은 모델이라도 규칙이 다르면 결과가 달라진다.</li>
+        <li>뽑는 방식에는 그리디, 온도, top-k, top-p가 있다. 온도는 비율만 바꾸고, top-k와 top-p는 후보 개수를 줄인다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>샘플링</dt><dd>모델이 만든 확률표에서 다음 토큰 하나를 실제로 골라내는 추첨 단계다. 같은 확률표라도 이 단계의 규칙에 따라 결과가 달라진다.</dd>
+        <dt>그리디</dt><dd>추첨 없이 확률이 가장 높은 후보를 항상 고르는 방식이다. 입력이 같으면 결과도 항상 같다.</dd>
+        <dt>top-k</dt><dd>확률이 높은 순으로 상위 k개 후보만 남기고 나머지는 버린 뒤, 남은 후보 안에서 뽑는 방식이다. k가 2이면 상위 2개만 남는다.</dd>
+        <dt>top-p</dt><dd>확률이 높은 순으로 후보를 더해 누적 합이 p(예: 0.9)에 도달할 때까지만 남기는 방식이다. 후보 개수가 고정되지 않고 확률표의 모양에 따라 달라진다.</dd>
+        <dt>재정규화</dt><dd>후보를 잘라낸 뒤 남은 후보들의 확률 합이 다시 100%가 되도록 비율을 새로 계산하는 것이다. 본문의 예시에서 A 60%, B 30%만 남기면 합이 90%이므로 A 67%, B 33%로 맞춘다.</dd>
+      </dl>
+    </div>
+
+  </article>
+
+  <footer class="status">
+    <span>오늘 조사 후 새 소식 0건 · 기초 보완 1건</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
