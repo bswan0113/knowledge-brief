@@ -1,0 +1,449 @@
+<title>Knowledge Brief 2026-12-13</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>KNOWLEDGE BRIEF</span>
+      <span>2026-12-13 · 22:00</span>
+    </div>
+    <h1 class="headline">HTTPS가 막아 주는 것은 엿보기와 변조와 가짜 서버다</h1>
+    <p class="subhead">오늘 조사한 것 중 <b>지금 당신에게 학습 가치가 있다고 판단한 것</b>만 남겼습니다. 나머지는 이미 아는 내용이거나 가치가 낮아 걸러냈습니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">네트워크 · 강의에 바로 쓸 것</span>
+      <span class="tag">설계 원리</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+
+    <h2 class="item-title">"HTTPS니까 안전하다"는 말이 어디까지 맞는가</h2>
+
+    <p class="section-label">WHY NOW</p>
+    <p>수강생이 가장 자주 하는 말 중 하나가 "HTTPS니까 안전하죠"입니다. 이 말은 절반만 맞습니다. 어디까지가 맞는지 알아야 강의에서 과장하지 않습니다.</p>
+
+    <p class="section-label">WHY</p>
+    <p>HTTPS 아래에서 TLS가 보장하는 것은 세 가지입니다.</p>
+    <ul>
+      <li>기밀성: 중간에서 엿봐도 내용을 읽지 못합니다.</li>
+      <li>무결성: 중간에서 내용이 바뀌면 받는 쪽이 알아챕니다.</li>
+      <li>상대 신원: 지금 연결된 서버가 그 도메인의 실제 주인입니다.</li>
+    </ul>
+    <p>인증서는 이 중 세 번째를 맡는 부품입니다. 서버가 인증서를 내밀면 클라이언트는 세 가지를 확인합니다.</p>
+    <ul>
+      <li>서명이 우리가 믿는 최상위 기관까지 끊김 없이 이어지는가.</li>
+      <li>인증서에 적힌 도메인이 접속한 주소와 같은가.</li>
+      <li>유효기간이 남았는가.</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 190" role="img" aria-label="서버가 인증서를 내밀면 클라이언트가 체인·도메인·기간 세 가지를 확인하고 통과해야 암호화 연결이 열리는 흐름">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <rect x="14" y="52" width="104" height="46" rx="3" fill="none" stroke="currentColor"/>
+        <text x="66" y="72" font-size="13" text-anchor="middle">서버</text>
+        <text x="66" y="89" font-size="11" text-anchor="middle">인증서 제시</text>
+        <rect x="170" y="14" width="190" height="34" rx="3" fill="none" stroke="currentColor"/>
+        <text x="265" y="35" font-size="12" text-anchor="middle">서명이 신뢰 루트까지 이어짐</text>
+        <rect x="170" y="58" width="190" height="34" rx="3" fill="none" stroke="currentColor"/>
+        <text x="265" y="79" font-size="12" text-anchor="middle">도메인 이름 일치</text>
+        <rect x="170" y="102" width="190" height="34" rx="3" fill="none" stroke="currentColor"/>
+        <text x="265" y="123" font-size="12" text-anchor="middle">유효기간 남음</text>
+        <rect x="430" y="52" width="196" height="46" rx="3" fill="none" stroke="currentColor" class="accent"/>
+        <text x="528" y="72" font-size="13" text-anchor="middle" class="accent">세 가지 모두 통과</text>
+        <text x="528" y="89" font-size="11" text-anchor="middle" class="accent">암호화 연결이 열림</text>
+        <line x1="118" y1="75" x2="168" y2="75" stroke="currentColor" marker-end="url(#ar)"/>
+        <line x1="360" y1="75" x2="428" y2="75" stroke="currentColor" marker-end="url(#ar)"/>
+        <text x="14" y="170" font-size="12">하나라도 어긋나면 연결이 거절된다. 그 서버가 선량한지는 이 검사에 들어 있지 않다.</text>
+      </svg>
+      <figcaption>인증서 검사가 확인하는 것은 서버의 신원이지 서버의 선의가 아니다.</figcaption>
+    </figure>
+
+    <p class="section-label">보장하지 않는 것</p>
+    <ul>
+      <li>서버가 선량한지는 보장하지 않습니다.</li>
+      <li>서버 안에 저장된 데이터가 안전한지도 보장하지 않습니다.</li>
+      <li>접속한 주소가 내가 의도한 주소인지도 보장하지 않습니다. 피싱 사이트도 자기 도메인으로 정상 인증서를 받을 수 있습니다.</li>
+    </ul>
+    <p>사내망에서도 HTTPS를 쓰는 이유가 여기서 나옵니다. 같은 망 안에서도 엿듣기와 서버 위장은 가능합니다. 사내에서 얻는 것은 기밀성과 "이 서버가 진짜 그 서버"라는 확인입니다.</p>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>예전에 당신은 HTTPS를 "인증서가 있는 것"이라고 답했습니다. 틀린 말은 아닙니다. 다만 인증서는 세 가지 보장 중 상대 신원을 증명하는 부품입니다.</p>
+      <p>위엔에서 푸시 서버를 옮기다 handshake가 멈춘 사건은 규약을 협상하는 단계에서 막힌 경우였습니다. 신원 확인에서 막히면 증상이 다릅니다. 보통 멈추지 않고 즉시 인증서 오류가 납니다. 멈춤과 즉시 오류의 차이가 어느 단계 문제인지 알려 주는 단서입니다.</p>
+      <p>개발 중 인증서 오류를 끄고 싶어질 때가 있습니다. 파이썬의 verify=False 같은 설정입니다.</p>
+      <ul>
+        <li>암호화는 그대로 남습니다.</li>
+        <li>누구에게 암호화하는지 확인은 사라집니다.</li>
+        <li>중간에 누가 끼어들면 내용이 그대로 넘어갑니다.</li>
+      </ul>
+      <p>에이전트 스크립트나 사내 도구에서 이 옵션이 슬쩍 들어가는 일이 흔합니다. ME_HEAD에 원격 MCP 서버를 붙일 때도 같습니다. 주소가 https라는 것은 그 서버가 진짜라는 뜻일 뿐입니다. 그 서버가 주는 도구 설명이 안전하다는 뜻은 아닙니다. 서버 신원과 내용 신뢰는 다른 층입니다.</p>
+      <p><b>예측 과제.</b> 인증서가 만료된 사내 API를 에이전트가 호출해야 합니다. 검증을 끄고 돌려도 될까요. 끄면 정확히 무엇을 잃는지 한 문장으로 답해 보세요.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>용어를 외울 필요는 없습니다. 이 지식은 오래 갑니다. 다음에 인증서 오류를 만나면 체인, 도메인, 기간 중 어느 검사에서 걸렸는지부터 읽어 보세요. 터미널에서 openssl s_client로 서버가 내미는 체인을 직접 볼 수도 있습니다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>HTTPS(TLS)는 기밀성, 무결성, 접속 서버의 신원을 보장하지만 서버의 선량함, 저장 데이터의 안전, 도메인 주소 자체의 진위는 보장하지 않는다.</li>
+        <li>신원은 인증서 서명이 신뢰 루트까지 이어지는지, 도메인이 맞는지, 유효기간이 남았는지로 확인하며, 사내망에서도 엿듣기와 서버 위장이 가능해 같은 방식을 쓴다.</li>
+        <li>verify=False 같은 인증서 검증 끄기 옵션은 암호화는 남기지만 상대 확인을 없애므로 중간자 공격에 열린다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>인증서 고정(pinning)</dt>
+        <dd>인증서 체인 검증 결과만 믿지 않고, 서버 인증서나 공개키 값을 앱에 미리 넣어 두는 방식이다. 일치할 때만 연결을 허용하므로 잘못 발급된 인증서도 막을 수 있다.</dd>
+        <dt>사설 CA</dt>
+        <dd>공인 인증기관이 아니라 회사가 직접 운영하는 인증기관이다. 발급한 인증서는 사내 단말의 신뢰 저장소에 루트를 등록해야 검증을 통과한다.</dd>
+        <dt>SAN</dt>
+        <dd>인증서에 허용 도메인 목록을 담는 확장 필드다. 도메인 일치 검사는 이 필드를 기준으로 하며 와일드카드 도메인도 여기에 들어간다.</dd>
+        <dt>신뢰 저장소</dt>
+        <dd>OS나 앱이 신뢰하는 루트 인증서들의 모음이다. 여기에 없는 기관이 발급한 인증서는 체인 검증에서 거부된다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <footer class="status">
+    <span>오늘 조사 후 새 소식 0건 · 정규 학습 1건 · 레이더 0건</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
