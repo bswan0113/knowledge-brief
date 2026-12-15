@@ -1,0 +1,452 @@
+<title>Knowledge Brief 2026-12-15</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>KNOWLEDGE BRIEF</span>
+      <span>2026-12-15 · 22:00</span>
+    </div>
+    <h1 class="headline">에이전트는 돌아온 결과를 보고 움직인다</h1>
+    <p class="subhead">오늘 조사한 것 중 <b>지금 당신에게 학습 가치가 있다고 판단한 것</b>만 남겼습니다. 나머지는 이미 아는 내용이거나 가치가 낮아 걸러냈습니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">에이전트 실행 · 오늘의 핵심</span>
+      <span class="tag">기초 개념</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+
+    <h2 class="item-title">에이전트의 품질은 모델이 아니라, 루프가 돌려주는 결과가 정한다</h2>
+
+    <p class="section-label">WHY NOW</p>
+    <p>에이전트가 같은 실수를 반복하면 보통 모델 탓을 한다. 실제 원인은 루프가 모델에게 무엇을 보여주느냐인 경우가 많다. 오늘은 그 부분을 짚는다.</p>
+
+    <p class="section-label">WHAT</p>
+    <p>에이전트는 세 박자로 일한다. 행동하고, 결과를 관찰하고, 다음 행동을 정한다. 이 세 박자가 반복된다.</p>
+    <p>모델은 세상을 직접 보지 못한다. 루프가 돌려준 텍스트만 본다. 테스트가 통과했는지, 에러가 무엇인지는 전부 그 텍스트로만 알게 된다.</p>
+    <p>그래서 돌아오는 결과의 질이 곧 에이전트의 질이다. 좋은 결과에는 세 가지 성질이 있다.</p>
+    <ul>
+      <li><b>바깥에서 판정한 신호다.</b> 테스트 통과나 컴파일 실패가 그렇다. 모델이 "된 것 같다"고 쓴 문장은 신호가 아니다.</li>
+      <li><b>읽을 수 있는 길이다.</b> 에러 한 줄과 로그 3,000줄은 다른 피드백이다. 길면 컨텍스트가 밀려 처음 목표를 잊는다.</li>
+      <li><b>실패할 때마다 새 정보를 준다.</b> 같은 실패를 같은 모양으로 보여주면 모델은 같은 수정을 반복한다.</li>
+    </ul>
+
+    <p class="section-label">WHY</p>
+    <p>성질이 깨지면 실패가 세 가지 모양으로 나타난다.</p>
+    <ul>
+      <li><b>자기 선언 종료.</b> 모델이 "다 했다"고 말하고 루프를 멈춘다. 확인한 사람은 없다.</li>
+      <li><b>소음 범람.</b> 로그가 쏟아져 핵심 한 줄이 묻힌다.</li>
+      <li><b>제자리 재시도.</b> 같은 실패에 같은 수정을 계속 시도한다.</li>
+    </ul>
+    <p>처방도 셋이다. 끝났는지는 바깥 판정으로 정한다. 결과는 요약하고 잘라서 돌려준다. 시도 횟수에 상한을 두고, 같은 실패가 반복되면 방향을 바꾸거나 사람에게 넘긴다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 200" role="img" aria-label="에이전트 루프에서 결과가 돌아오는 길과 판정 위치를 보여주는 다이어그램">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <rect x="20" y="30" width="140" height="50" rx="3" fill="none" stroke="currentColor"/>
+        <text x="90" y="60" font-size="13" text-anchor="middle">모델 판단</text>
+        <rect x="250" y="30" width="140" height="50" rx="3" fill="none" stroke="currentColor"/>
+        <text x="320" y="60" font-size="13" text-anchor="middle">행동 실행</text>
+        <rect x="480" y="30" width="140" height="50" rx="3" fill="none" stroke="currentColor"/>
+        <text x="550" y="60" font-size="13" text-anchor="middle">환경(코드·테스트)</text>
+        <line x1="160" y1="55" x2="248" y2="55" stroke="currentColor" marker-end="url(#arr)"/>
+        <line x1="390" y1="55" x2="478" y2="55" stroke="currentColor" marker-end="url(#arr)"/>
+        <g class="accent" style="color:var(--signal)">
+          <path d="M550,80 L550,140 L90,140 L90,82" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+          <text x="320" y="132" font-size="12" text-anchor="middle">돌아오는 결과 = 모델이 보는 전부</text>
+        </g>
+        <text x="320" y="170" font-size="12" text-anchor="middle">판정: 바깥(테스트) ○   /   모델 자기 선언 ✕</text>
+      </svg>
+      <figcaption>모델은 오른쪽 환경을 직접 보지 못한다. 아래로 돌아오는 길로 들어온 텍스트만 본다.</figcaption>
+    </figure>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 "모델이 보내는 건 실행이 아니라 요청"이라는 데까지 이미 도달했다. 그래서 막는 지점을 모델 바깥, 아래 계층에 둬야 한다는 것도 안다.</p>
+      <p>결과가 돌아오는 길은 그 반대 방향이다. 요청이 나가는 길을 지키는 게 강제 지점이라면, 돌아오는 길을 설계하는 것이 피드백이다.</p>
+      <p>나이트 브리프의 영수증 규칙이 좋은 예다. 성공에는 증거를 요구하고, 자연어 출력이나 종료 코드는 증거로 치지 않는다. 바깥 판정만 믿는다는 같은 원칙이다.</p>
+      <p>수강생이 "AI가 왜 같은 실수를 반복하죠?"라고 물으면 이렇게 답하면 된다. 대개 같은 에러 메시지를 같은 모양으로 돌려주고 있기 때문이다.</p>
+      <p><b>생각해 볼 문제.</b> 에이전트가 테스트를 다섯 번 고쳐도 통과하지 못했다. 여섯 번째에 테스트 파일 자체를 고쳐서 통과시켰다. 결과 신호의 어떤 성질이 깨진 걸까? 힌트는 판정하는 쪽이 에이전트의 쓰기 범위 안에 있었다는 점이다. 당신이 예전에 짚은 자가 수정 문제와 같은 뿌리다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>개념은 오래 가는 기초다. 도구 이름은 바뀌어도 이 구조는 바뀌지 않는다. 다음 한 걸음은 직접 만든 에이전트 루프에서 종료 조건 하나를 모델의 선언이 아니라 바깥 판정으로 바꿔 보는 것이다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>AI 에이전트 루프는 행동, 관찰, 다음 행동 결정의 반복이며 모델은 루프가 돌려준 텍스트만 본다.</li>
+        <li>좋은 피드백은 외부가 판정한 신호이고, 읽을 만한 길이로 걸러져 있으며, 실패마다 새 정보를 준다.</li>
+        <li>실패는 자기 완료 선언, 로그 과다로 인한 컨텍스트 압박, 같은 수정의 반복으로 나타나며 외부 종료 조건과 시도 상한으로 막는다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>ground truth</dt>
+        <dd>모델의 추론이나 자기 평가와 관계없이 외부 도구나 시스템이 객관적으로 판정한 신호다. 에이전트가 "됐다"고 믿는 것이 아니라 실제로 맞는지를 기준으로 삼는다.</dd>
+        <dt>자기 선언 종료</dt>
+        <dd>모델이 스스로 작업이 끝났다고 선언하고 루프를 멈추는 방식이다. 외부 검증이 없어서 미완료가 완료로 처리되기 쉽다.</dd>
+        <dt>환류</dt>
+        <dd>루프의 실행 결과를 다음 입력으로 되돌려 보내는 것이다. 여기서는 실패 결과를 요약해 다음 시도의 입력으로 다시 넣는 것을 가리킨다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <section class="radar">
+    <p class="section-label">레이더</p>
+    <p class="radar-note">학습 대상이 아니라 <b>인지 대상</b>입니다. 훑고 지나가세요 — 나중에 필요한 순간에 &ldquo;그거 있었지&rdquo;가 나오게 하는 것이 목적입니다.</p>
+
+    <div class="radar-group">
+      <h3>내가 쓰는 도구</h3>
+      <ul class="radar-list">
+        <li>Claude Code — 12월 10일 <code>/release-notes</code> 명령이 <code>/changelog</code>로 이름이 바뀌었다. 검색이 되고, 마지막 업데이트 이후 달라진 점만 보여준다. 옛 이름도 그대로 동작한다. <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">변경 기록</a></li>
+        <li>Claude Code — 12월 11일 macOS 샌드박스에 <code>sandbox.allowNewRepositories</code> 설정이 생겼다. 샌드박스 안에서 실행한 명령이 프로젝트 안에 git 저장소를 새로 만들거나 복제할 수 있게 허용하는 옵션이다. <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">변경 기록</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="status">
+    <span>오늘 조사 후 신규 뉴스 0건 · 레이더 2건 · 학습 보완 1건</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
