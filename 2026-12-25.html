@@ -1,0 +1,422 @@
+<title>Knowledge Brief 2026-12-25</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow"><span>KNOWLEDGE BRIEF</span><span>2026-12-25 · 22:00</span></div>
+    <h1 class="headline">모델은 글자를 읽지 않는다, 조각을 읽는다</h1>
+    <p class="subhead">오늘은 새로 올릴 만한 소식이 없었습니다. 대신 <b>매일 하나씩 다루는 기초 주제</b>를 가져왔습니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">모델 기초 · 오늘의 핵심</span>
+      <span class="tag">기초 주제</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+    <h2 class="item-title">토큰은 글자가 아니라 모델이 세는 조각이다</h2>
+
+    <p class="section-label">WHY NOW</p>
+    <p>비용, 한도, 이상한 실수가 모두 토큰에서 나옵니다. 수강생은 "왜 글자 수를 못 세요?"와 "왜 한국어가 더 비싸요?"를 자주 묻습니다. 둘 다 같은 뿌리에서 답이 나옵니다.</p>
+
+    <p class="section-label">WHAT</p>
+    <p>모델은 문장을 글자 단위로 받지 않습니다. 먼저 토크나이저가 글을 조각으로 자르고, 조각마다 번호를 붙입니다. 이 조각이 토큰입니다.</p>
+    <p>조각 목록은 미리 만들어 둡니다. 학습 글에서 자주 붙어 나오는 글자 묶음을 반복해서 하나로 합치는 방식이 흔합니다. 많이 나온 묶음일수록 큰 조각이 됩니다.</p>
+    <ul>
+      <li>영어처럼 학습 글에 많은 언어는 단어 하나가 대체로 한두 조각입니다.</li>
+      <li>한국어는 같은 뜻이어도 더 잘게 쪼개지는 경향이 있습니다.</li>
+      <li>비용과 컨텍스트 한도는 이 조각 수로 계산됩니다.</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 170" role="img" aria-label="글이 토크나이저를 거쳐 토큰 번호가 되고 모델로 들어가는 흐름">
+        <rect x="20" y="60" width="120" height="50" fill="none" stroke="currentColor"/>
+        <text x="80" y="90" text-anchor="middle" font-size="14">원문 글</text>
+        <rect x="200" y="60" width="130" height="50" fill="none" stroke="currentColor" class="accent"/>
+        <text x="265" y="90" text-anchor="middle" font-size="14">토크나이저</text>
+        <rect x="390" y="60" width="110" height="50" fill="none" stroke="currentColor"/>
+        <text x="445" y="90" text-anchor="middle" font-size="13">조각 번호들</text>
+        <rect x="550" y="60" width="80" height="50" fill="none" stroke="currentColor"/>
+        <text x="590" y="90" text-anchor="middle" font-size="14">모델</text>
+        <path d="M140 85 L200 85 M330 85 L390 85 M500 85 L550 85" stroke="currentColor" fill="none"/>
+      </svg>
+      <figcaption>모델이 받는 것은 글이 아니라 번호의 나열입니다. 비용과 한도도 이 번호 개수로 셉니다.</figcaption>
+    </figure>
+
+    <p class="section-label">왜 글자 세기에 약한가</p>
+    <p>모델에게 "strawberry"는 글자 열 개가 아니라 서너 조각입니다. 조각 안의 글자는 직접 보지 못합니다. 그래서 글자 수 세기나 철자 뒤집기는 구조적으로 어렵습니다.</p>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 에이전트에게 넘기는 컨텍스트를 이미 아껴 써 봤습니다. 그 한도의 단위가 바로 토큰입니다. 문서 분량이 아니라 조각 수가 예산입니다.</p>
+      <p>한국어 문서를 컨텍스트에 넣을 때는 같은 분량의 영어보다 예산을 더 먹는다고 가정하는 편이 안전합니다. 긴 규정집을 통째로 넣기 전에 먼저 조각 수를 재는 습관이 필요합니다.</p>
+      <p>또 하나, 제공사마다 토크나이저가 다릅니다. 한 곳에서 잰 토큰 수를 다른 모델에 그대로 쓰면 틀립니다. 정확한 값은 쓸 모델의 계산 도구로 재야 합니다.</p>
+      <p>예측해 보세요. 같은 한국어 계약서를 두 모델에 넣었더니 토큰 수가 20% 달랐습니다. 이상한 일일까요? 아닙니다. 조각 목록이 다르면 같은 글도 다르게 잘립니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>수학까지 들어갈 필요는 없습니다. 쓰는 모델의 토큰 계산 도구에 자주 쓰는 한국어 문서 세 개를 넣어 조각 수를 적어 두면 충분합니다. 강의에서 비용 질문이 나오면 그 숫자로 바로 답할 수 있습니다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>LLM은 글자가 아니라 토큰 단위로 글을 읽고, 비용과 한도도 토큰 수로 센다.</li>
+        <li>영어는 단어당 1~2토큰이지만 한국어는 같은 뜻에도 토큰이 더 많아 비용과 컨텍스트 소모가 다르다.</li>
+        <li>토큰 경계 탓에 글자 수 세기나 철자 뒤집기에 약하고, 제공사마다 토크나이저가 달라 정확한 값은 모델별 계산 도구로 재야 한다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>토크나이저</dt>
+        <dd>입력 글을 모델이 다룰 수 있는 토큰 조각으로 자르고, 각 조각을 번호로 바꾸는 전처리 도구입니다. 같은 문장이라도 토크나이저가 다르면 토큰 수와 비용이 달라집니다.</dd>
+        <dt>어휘 사전</dt>
+        <dd>토크나이저가 미리 정해 둔 토큰 목록입니다. 목록에 없는 글자나 단어는 여러 조각으로 나뉘어 처리됩니다.</dd>
+        <dt>서브워드</dt>
+        <dd>단어보다 작은 조각 단위입니다. 자주 나오는 부분은 하나의 토큰이 되고, 드문 단어는 여러 조각으로 쪼개집니다.</dd>
+        <dt>BPE(바이트 페어 인코딩)</dt>
+        <dd>학습 글에서 가장 자주 붙어 나오는 두 조각을 반복해서 합쳐 어휘 사전을 만드는 방법입니다. 학습 데이터에 많은 영어 조합은 큰 토큰이 되기 쉽고, 한국어 음절 조합은 상대적으로 잘게 쪼개지기 쉽습니다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <footer class="status">
+    <span>오늘 조사 후 새 소식 0건 · 기초 주제 1건 · 레이더 0건</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
