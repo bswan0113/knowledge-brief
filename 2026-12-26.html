@@ -1,0 +1,590 @@
+<title>Knowledge Brief 2026-12-26</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow"><span>KNOWLEDGE BRIEF</span><span>2026-12-26 · 22:00</span></div>
+    <h1 class="headline">적어 둔 것과 지켜지는 것, 그리고 두 번 실행되는 것</h1>
+    <p class="subhead">Claude Code 공식 변경 기록에서 <b>지시와 검사 장치가 달라진 부분</b> 두 가지를 골랐습니다. 그중 하나는 오늘의 기초 주제인 <b>멱등성</b>으로 이어집니다.</p>
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">하네스 설계 · 지금 쓰는 도구</span>
+      <span class="tag">공식 변경 기록</span>
+      <span class="tag">빨리 바뀜</span>
+    </div>
+    <h2 class="item-title">Claude Code의 자동 메모리는 이제 '지시'가 아닙니다</h2>
+
+    <p class="section-label">WHAT</p>
+    <p>12월 15일 버전(2.1.348)부터 MEMORY.md를 다르게 다룹니다. Claude에게 "정확히 따라야 할 지시"로 제시하지 않습니다. 변경 기록은 엄격한 규칙을 CLAUDE.md에 두라고 안내합니다.</p>
+    <p>12월 21일 버전(2.1.354)은 경고를 더했습니다. MEMORY.md가 200줄이나 25KB를 넘으면 시작할 때 알려 줍니다. 상태 화면에도 표시됩니다.</p>
+
+    <p class="section-label">WHY</p>
+    <p>두 파일은 쓰는 주체가 다릅니다.</p>
+    <ul>
+      <li><b>CLAUDE.md</b>: 사람이 쓰는 지침입니다.</li>
+      <li><b>MEMORY.md</b>: Claude가 작업하다 스스로 적는 기록입니다.</li>
+    </ul>
+    <p>스스로 적은 메모가 명령처럼 취급되면 한 번의 잘못된 관찰이 계속 따라옵니다. 이번 변경은 그 메모의 지위를 낮췄습니다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 210" role="img" aria-label="지침과 메모는 모델에게 읽히고, 강제는 별도의 검사 장치가 실행 직전에 한다">
+        <rect x="20" y="20" width="190" height="44" fill="none" stroke="currentColor"/>
+        <text x="115" y="47" text-anchor="middle" font-size="13">CLAUDE.md · 지시</text>
+        <rect x="20" y="90" width="190" height="44" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+        <text x="115" y="117" text-anchor="middle" font-size="13">MEMORY.md · 참고</text>
+        <rect x="260" y="55" width="100" height="44" fill="none" stroke="currentColor"/>
+        <text x="310" y="82" text-anchor="middle" font-size="13">모델</text>
+        <rect x="405" y="55" width="110" height="44" fill="none" stroke="currentColor" class="accent"/>
+        <text x="460" y="82" text-anchor="middle" font-size="13">권한·훅</text>
+        <rect x="550" y="55" width="70" height="44" fill="none" stroke="currentColor"/>
+        <text x="585" y="82" text-anchor="middle" font-size="13">실행</text>
+        <path d="M210 42 L260 70 M210 112 L260 86 M360 77 L405 77 M515 77 L550 77" stroke="currentColor" fill="none"/>
+        <text x="115" y="170" text-anchor="middle" font-size="12">읽고 따르려 함</text>
+        <text x="460" y="140" text-anchor="middle" font-size="12">실행 직전에 막음</text>
+      </svg>
+      <figcaption>글은 모델의 판단에 영향을 줄 뿐입니다. 반드시 막아야 하는 일은 실행 경로 위의 장치가 맡습니다.</figcaption>
+    </figure>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 시스템 프롬프트가 실제 차단 지점이 될 수 없다는 데까지 이미 도달했습니다. 이번 변경은 그 아래에 층이 하나 더 있다는 이야기입니다.</p>
+      <p>강한 순서로 놓으면 이렇습니다.</p>
+      <ul>
+        <li>권한 설정과 훅: 모델이 원해도 막힙니다.</li>
+        <li>CLAUDE.md: 모델이 따르려고 하지만 보장은 없습니다.</li>
+        <li>MEMORY.md: 이제는 참고 자료에 가깝습니다.</li>
+      </ul>
+      <p>직접 만든 하네스에서 메모에만 적어 둔 규칙이 있는지 훑어보세요. 꼭 지켜야 하면 위 층으로 올려야 합니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>개념을 새로 배울 것은 없습니다. 파일 배치만 한 번 점검하면 됩니다. 강의에서는 "적어 두면 지켜지나요?"라는 질문에 답하는 좋은 사례입니다.</p>
+
+    <div class="source-row">
+      <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code 변경 기록 원문 보기 →</a>
+      <span class="domain">code.claude.com/docs</span>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>Claude Code 2.1.348부터 MEMORY.md는 정확히 따라야 할 지시로 제시되지 않습니다.</li>
+        <li>엄격히 지켜야 하는 규칙은 CLAUDE.md에 두라고 안내합니다.</li>
+        <li>2.1.354부터 MEMORY.md가 200줄이나 25KB를 넘으면 시작할 때 경고합니다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>로드 한도</dt>
+        <dd>세션을 시작할 때 MEMORY.md에서 읽어 들이는 분량의 상한입니다. 200줄 또는 25KB이며, 넘으면 경고가 뜹니다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">도구 통제 · 지금 쓰는 도구</span>
+      <span class="tag">공식 변경 기록</span>
+      <span class="tag">빨리 바뀜</span>
+    </div>
+    <h2 class="item-title">검사 훅이 재시도합니다. 두 번 실행될 수 있습니다</h2>
+
+    <p class="section-label">WHAT</p>
+    <p>나흘 사이에 도구를 막는 장치가 세 번 손질됐습니다.</p>
+    <ul>
+      <li>12월 17일: MCP 도구의 <b>인자 하나</b>를 겨냥해 거부나 확인 규칙을 걸 수 있게 됐습니다. 예를 들어 특정 조직 저장소에 대한 PR 생성만 제한합니다.</li>
+      <li>12월 18일: MCP 서버를 부르는 훅이 연결을 잃으면, 일부 경우 지키던 동작을 막게 됐습니다.</li>
+      <li>12월 21일: 서버가 재시작하거나 연결이 계속 끊기면, 막는 대신 재시도합니다. 그래서 훅이 두 번 실행될 수 있습니다.</li>
+    </ul>
+
+    <p class="section-label">WHY</p>
+    <p>검사 장치도 네트워크 너머에 있으면 실패합니다. 그때 막을지, 다시 부를지를 정해야 합니다. 다시 부르면 가용성은 좋아지지만 중복 실행이 생깁니다.</p>
+    <p>변경 기록은 재시도가 끝까지 실패했을 때의 동작을 이 문장에서 말하지 않습니다. 중요한 훅이라면 직접 확인해야 합니다.</p>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 "그 지점이 실행 경로 위에 있어야 한다"는 조건을 스스로 적용했습니다. 다음 질문은 "그 지점이 죽으면 어떻게 되는가"입니다.</p>
+      <p>훅을 만들 때 두 가지를 정해 두면 됩니다.</p>
+      <ul>
+        <li>검사를 못 하면 막을 것인가, 통과시킬 것인가.</li>
+        <li>훅이 두 번 돌아도 괜찮은가.</li>
+      </ul>
+      <p>읽고 판정만 하는 훅은 두 번 돌아도 문제가 없습니다. 알림을 보내거나 횟수를 세는 훅은 다릅니다. 아래 기초 주제가 바로 그 이야기입니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>MCP 훅을 쓰고 있다면 지금 점검할 가치가 있습니다. 쓰지 않는다면 "검사기도 실패한다"는 것만 가져가면 됩니다.</p>
+
+    <div class="source-row">
+      <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code 변경 기록 원문 보기 →</a>
+      <span class="domain">code.claude.com/docs</span>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>2.1.352부터 MCP 도구의 인자 하나를 겨냥해 거부·확인 규칙을 걸 수 있습니다.</li>
+        <li>2.1.353은 서버 연결을 잃은 일부 경우에 mcp_tool 훅이 동작을 막게 했습니다.</li>
+        <li>2.1.354는 재시작이나 반복 끊김 때 재시도하게 해, 훅이 두 번 실행될 수 있습니다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>mcp_tool 훅</dt>
+        <dd>도구를 쓰기 전후에 MCP 서버의 도구를 불러 검사하는 훅입니다. 검사 로직이 MCP 서버 쪽에 있습니다.</dd>
+        <dt>재시도</dt>
+        <dd>실패한 호출을 같은 내용으로 다시 보내는 것입니다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">네트워크 실패 · 오늘의 기초</span>
+      <span class="tag">기초 주제</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+    <h2 class="item-title">멱등성: 두 번 실행돼도 결과가 같게 만들기</h2>
+
+    <p class="section-label">WHY NOW</p>
+    <p>위의 훅 이야기가 정확히 이 문제입니다. 재시도는 어디에나 있습니다. 재시도가 안전하려면 받는 쪽이 준비돼 있어야 합니다.</p>
+
+    <p class="section-label">WHAT</p>
+    <p>같은 요청을 두 번 처리해도 한 번 처리한 것과 결과가 같으면 멱등합니다.</p>
+    <ul>
+      <li>"상태를 완료로 바꿔라"는 두 번 해도 완료입니다.</li>
+      <li>"메시지를 보내라"는 두 번 하면 두 통이 갑니다.</li>
+      <li>"횟수를 1 늘려라"는 두 번 하면 2가 늘어납니다.</li>
+    </ul>
+    <p>문제는 응답이 사라질 때 생깁니다. 요청한 쪽은 처리가 됐는지 알 수 없습니다. 안 보내면 누락될 수 있고, 다시 보내면 중복될 수 있습니다.</p>
+
+    <p class="section-label">어떻게 푸나</p>
+    <p>요청마다 고유한 키를 붙입니다. 받는 쪽은 처리한 키를 적어 둡니다. 같은 키가 또 오면 다시 실행하지 않고 저장해 둔 결과를 돌려줍니다.</p>
+    <p>"있는지 확인하고 없으면 실행"을 코드로만 짜면 틈이 생깁니다. 두 요청이 동시에 확인하면 둘 다 통과합니다. 그래서 DB의 유니크 제약으로 한쪽을 거절시킵니다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 200" role="img" aria-label="응답이 유실돼 같은 키로 다시 요청하면 받는 쪽이 저장한 결과만 돌려준다">
+        <text x="80" y="20" text-anchor="middle" font-size="13">보내는 쪽</text>
+        <text x="540" y="20" text-anchor="middle" font-size="13">받는 쪽</text>
+        <path d="M80 30 L80 190 M540 30 L540 190" stroke="currentColor" fill="none"/>
+        <path d="M80 55 L540 55" stroke="currentColor" fill="none"/>
+        <text x="310" y="48" text-anchor="middle" font-size="12">요청 (키 A) → 실행하고 A를 기록</text>
+        <path d="M540 90 L330 90" stroke="currentColor" fill="none" stroke-dasharray="5 4"/>
+        <text x="310" y="94" text-anchor="end" font-size="12">✕ 응답 유실</text>
+        <path d="M80 130 L540 130" stroke="currentColor" fill="none"/>
+        <text x="310" y="123" text-anchor="middle" font-size="12">다시 요청 (같은 키 A)</text>
+        <path d="M540 170 L80 170" stroke="currentColor" fill="none" class="accent"/>
+        <text x="310" y="163" text-anchor="middle" font-size="12">실행 없이 저장한 결과 반환</text>
+      </svg>
+      <figcaption>중복을 막는 책임은 받는 쪽에 있습니다. 보내는 쪽은 같은 키를 다시 쓰기만 하면 됩니다.</figcaption>
+    </figure>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>지금 읽는 브리프를 만드는 시스템이 이미 이 문제를 다룹니다. 알림마다 따로 영수증을 남기고, 성공한 알림은 다시 보내지 않습니다.</p>
+      <p>결과를 모르면 "모름"으로 두고 재전송하지 않습니다. 받는 쪽이 키로 중복을 걸러 준다는 보장이 없기 때문입니다. 내부 입력이 이상해서가 아니라, 바깥에서 무슨 일이 있었는지 확인할 수 없어서입니다.</p>
+      <p><b>예측해 보세요.</b> 보내는 쪽에 영수증이 있는데, 전송 직후 영수증을 쓰기 전에 프로세스가 죽었습니다. 다시 켜면 "보냈다"는 기록이 있을까요?</p>
+      <p>없습니다. 남는 것은 "보내기 시작함"뿐입니다. 그래서 시작 기록을 호출 전에 남깁니다. 그래야 "안 보냄"과 "모름"이 구분됩니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>더 배울 가치가 있습니다. 결제, 메일, 업무 자동화를 만들면 반드시 만납니다. 강의에서는 "자동화가 메일을 두 번 보냈어요"가 좋은 출발점입니다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>멱등성은 같은 요청을 여러 번 처리해도 한 번 처리한 것과 결과가 같은 성질입니다.</li>
+        <li>응답을 못 받고 재시도할 때 멱등하지 않으면 중복 결제나 중복 발송이 생깁니다.</li>
+        <li>흔한 해법은 요청마다 키를 붙이고, 처리한 키에는 저장한 결과만 돌려주는 것입니다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>멱등성 키</dt>
+        <dd>요청마다 붙이는 고유 식별자입니다. 받는 쪽은 이 키로 이미 처리한 요청인지 판단합니다.</dd>
+        <dt>유니크 제약</dt>
+        <dd>같은 값이 두 번 저장되지 않도록 DB가 강제하는 규칙입니다. 동시에 들어와도 하나만 성공합니다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <section class="radar">
+    <p class="section-label">레이더</p>
+    <p class="radar-note">학습 대상이 아니라 <b>인지 대상</b>입니다. 훑고 지나가세요 — 나중에 필요한 순간에 &ldquo;그거 있었지&rdquo;가 나오게 하는 것이 목적입니다.</p>
+
+    <div class="radar-group">
+      <h3>내가 쓰는 도구</h3>
+      <ul class="radar-list">
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code 2.1.354</a> — Opus 5.6과 Sonnet 5.6이 대부분의 요금제에서 기본 모델이 됐고, 생각 강도는 중간에서 시작. 이전 모델에 저장한 강도 설정은 넘어오지 않음</li>
+        <li>Claude Code — 샌드박스 안의 명령이 지정한 경로를 열기 전에 사람에게 묻는 설정 추가(12/21)</li>
+        <li>Claude Code — MCP 서버가 제공하는 스킬이 정식 기능이 됨(12/18)</li>
+        <li>Claude Code — 한 세션에서 동시에 도는 서브에이전트 기본 상한이 20에서 64로 늘어남(메모리 4GB 이하는 32, 12/16)</li>
+      </ul>
+    </div>
+
+    <div class="radar-group">
+      <h3>주변 생태계</h3>
+      <ul class="radar-list">
+        <li><a href="https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/">Claude Duet 정식 출시</a> — 시키지 않아도 메일·일정을 살피고 초안을 쓰는 상시 업무 에이전트. 대기자 명단이 없어지고 한국 포함 150개국 이상으로 확대(12/11 보도)</li>
+        <li><a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Gemini 에이전트와 Minis</a> — Gmail·문서·시트 안에서 일을 처리하는 구글의 업무 에이전트. Minis는 코드 없이 반복 업무용 에이전트를 만드는 기능(12/9)</li>
+        <li><a href="https://www.mt.co.kr/tech/2026/12/16/2026121608542431889">네이버 버드</a> — 검색·쇼핑·예약·지도·메일을 대화창 하나에서 처리하는 개인 AI 에이전트 앱. 결제와 예약 확정은 사용자가 최종 승인(12/16)</li>
+        <li><a href="https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/">메타 Muse 한국 출시</a> — 메타의 개인 AI 에이전트. 결제는 카카오페이와 연동(12/10)</li>
+        <li><a href="https://ca.finance.yahoo.com/news/higgsfield-launches-kling-4-5-140000762.html">Kling 4.5 프리뷰</a> — 여러 장면으로 구성된 최대 45초 영상을 소리까지 함께 만드는 AI 영상 모델. Higgsfield에서 사용 가능(12/23)</li>
+      </ul>
+    </div>
+
+    <div class="radar-group">
+      <h3>가격·정책</h3>
+      <ul class="radar-list">
+        <li>Claude 새 기본 모델 API 가격 — 백만 토큰당 Opus 5.6은 입력 4달러·출력 20달러, Sonnet 5.6은 2달러·10달러. 기업(Enterprise) 요금제는 관리자가 켜야 쓸 수 있음</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="status">
+    <span>오늘 3건 전달 · 레이더 10건 · 날짜가 불분명한 항목은 제외</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
