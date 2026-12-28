@@ -1,0 +1,482 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Brief 2026-12-28</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow"><span>KNOWLEDGE BRIEF</span><span>2026-12-28 · 22:00</span></div>
+    <h1 class="headline">요청 수는 남았는데 왜 막힐까</h1>
+    <p class="subhead">오늘은 새로 배울 만한 큰 소식이 없었습니다. 대신 <b>API를 여럿이 함께 쓸 때 만나는 한도와 재시도</b> 하나를 깊게 봅니다.</p>
+    
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">API 연동 · 강의에 바로 쓸 것</span>
+      <span class="tag">개념 설명</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+    <h2 class="item-title">사용 한도와 재시도: 거절당한 뒤에 무엇을 해야 하나</h2>
+
+    <p class="section-label">왜 지금</p>
+    <p>API 실습에서 여러 명이 한꺼번에 실행 버튼을 누르면 일부만 실패할 수 있습니다. 코드는 같고 키도 같은데 말입니다. 이때 흔한 원인이 사용 한도입니다.</p>
+
+    <p class="section-label">먼저 맞혀 보세요</p>
+    <p>설명용 숫자입니다. 한도가 분당 요청 50회, 분당 입력 30,000토큰인 키가 하나 있습니다. 수강생 30명이 2,000토큰짜리 요청을 동시에 하나씩 보냅니다. 처음에는 한도가 가득 차 있습니다.</p>
+    <p>몇 건이 성공할까요? 답을 정하고 아래로 내려가세요.</p>
+    <p><b>답은 대략 15건입니다.</b> 요청은 30회라 50회 안쪽입니다. 하지만 토큰은 60,000개라 두 배를 넘깁니다. 한도는 여러 개이고, 먼저 바닥나는 것이 막습니다.</p>
+
+    <p class="section-label">한도는 물통처럼 찹니다</p>
+    <p>Claude API는 분당 요청 수, 분당 입력 토큰, 분당 출력 토큰을 따로 셉니다. 키마다가 아니라 조직 단위로, 모델 묶음별로 적용됩니다.</p>
+    <p>매 분 정각에 0으로 돌아가는 방식도 아닙니다. 쓴 만큼 줄고, 시간이 지나며 조금씩 다시 찹니다. 짧은 순간에 몰리면 분당 숫자가 남아 있어도 막힐 수 있습니다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 190" role="img" aria-label="요청은 요청 수 통과 토큰 통 양쪽에 남은 양이 있어야 통과하고, 하나라도 부족하면 429로 거절된다">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M190 24V84H290V24"/>
+          <path d="M190 106V166H290V106"/>
+          <rect x="8" y="72" width="110" height="44" rx="3"/>
+          <rect x="420" y="20" width="200" height="44" rx="3"/>
+          <rect x="420" y="126" width="200" height="44" rx="3"/>
+          <path d="M118 94H155V54H190M155 94V136H190"/>
+          <path d="M290 54H340L420 42M290 136H340L420 148"/>
+        </g>
+        <g fill="currentColor" opacity="0.18">
+          <rect x="191" y="44" width="98" height="39"/>
+          <rect x="191" y="158" width="98" height="7"/>
+        </g>
+        <g font-size="12" text-anchor="middle">
+          <text x="63" y="98">요청 1건</text>
+          <text x="240" y="16">요청 수 통</text>
+          <text x="240" y="68">여유 있음</text>
+          <text x="240" y="182">입력 토큰 통</text>
+          <text class="accent" x="240" y="146">바닥</text>
+          <text x="520" y="46">둘 다 남으면 처리</text>
+          <text class="accent" x="520" y="152">하나라도 모자라면 429</text>
+        </g>
+      </svg>
+      <figcaption>통이 여러 개라서, 요청 수만 보면 왜 막혔는지 설명되지 않습니다.</figcaption>
+    </figure>
+
+    <p class="section-label">거절당하면</p>
+    <p>한도를 넘기면 429라는 응답 코드가 옵니다. 대개 <code>retry-after</code> 값이 함께 옵니다. 몇 초 뒤에 다시 오라는 안내입니다. 그보다 일찍 보내면 또 실패할 수 있습니다.</p>
+    <p>모든 429에 이 값이 있는 것은 아닙니다. 없을 때는 1초, 2초, 4초처럼 간격을 늘립니다. 여기에 무작위 시간을 조금 섞습니다. 거절당한 15명이 똑같은 순간에 다시 몰리지 않게 하려는 것입니다.</p>
+
+    <p class="section-label">같은 실패라도 대응이 다릅니다</p>
+    <ul>
+      <li><b>429, 속도 한도</b>: 기다렸다가 다시 보냅니다.</li>
+      <li><b>429, 월 지출 상한</b>: 기다리라는 값이 없습니다. 다시 보내도 풀리지 않으니 설정과 결제 상태를 봅니다.</li>
+      <li><b>529, 서버 과부하</b>: 내 사용량 탓이 아닐 수 있습니다. 간격을 늘려 다시 시도합니다.</li>
+      <li><b>400, 잘못된 요청</b>: 같은 내용을 다시 보내지 말고 고칩니다.</li>
+    </ul>
+
+    <p class="section-label">재시도는 겹칩니다</p>
+    <p>공식 SDK는 기본으로 두 번까지 알아서 다시 보냅니다. 그 바깥에 직접 만든 재시도 3회를 두면 어떻게 될까요? 바깥 4번에 안쪽 3번이 곱해져 한 작업이 최대 12번 나갑니다. 재시도는 한 층에서만 정하는 편이 낫습니다.</p>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 API가 30초 멈췄다 실패하는 상황에서 "내 쪽인가, 상대 쪽인가"를 순서대로 좁혔습니다. 여기에 질문 하나를 더하면 됩니다. "거절당했나, 답이 없었나"입니다.</p>
+      <ul>
+        <li><b>429는 거절</b>입니다. 처리되지 않았다는 답을 받은 것입니다.</li>
+        <li><b>타임아웃은 침묵</b>입니다. 처리됐는지 알 수 없습니다. 당신 브리프 시스템이 "실패"와 "알 수 없음"을 따로 적는 이유와 같습니다.</li>
+      </ul>
+      <p>강의 실습 전에는 인원 × 요청당 토큰을 곱해 한도와 비교해 보세요. 넘으면 문서를 줄이거나, 시작 시점을 나누거나, 한도를 확인해 올립니다.</p>
+      <p>긴 문서를 다 같이 쓴다면 캐시도 후보입니다. Claude API는 기본적으로 캐시에서 읽은 토큰을 입력 한도에 넣지 않습니다. 다만 요금은 따로 붙고, 캐시가 만들어지기 전에 동시에 보낸 요청은 혜택을 못 볼 수 있습니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>배울 가치가 큽니다. 외울 것은 숫자가 아니라 세 가지 순서입니다. 무슨 코드인지 보고, 기다리면 풀리는지 가르고, 재시도하는 층을 하나로 정합니다. 실제 한도는 계정 등급마다 다르니 콘솔에서 확인하세요.</p>
+
+    <div class="source-row">
+      <a href="https://platform.claude.com/docs/en/api/rate-limits" target="_blank" rel="noopener">Claude API 사용 한도 문서 원문 보기 →</a>
+      <span class="domain"><a href="https://platform.claude.com/docs/en/api/errors" target="_blank" rel="noopener">platform.claude.com · 오류 코드</a></span>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>Claude API는 요청 수, 입력 토큰, 출력 토큰 한도를 조직 단위로 모델 묶음마다 따로 셉니다.</li>
+        <li>속도 한도를 넘으면 429가 옵니다. 안내된 시간이 없으면 간격을 늘리고 무작위 시간을 섞습니다.</li>
+        <li>지출 상한과 잘못된 요청은 재시도로 풀리지 않습니다. 겹친 재시도는 횟수가 곱해집니다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>토큰</dt>
+        <dd>모델이 글을 읽고 쓸 때 나누는 조각 단위입니다. 사용량 한도와 요금을 이 조각 수로 셉니다.</dd>
+        <dt>429</dt>
+        <dd>요청이 한도를 넘었을 때 서버가 돌려주는 HTTP 응답 코드입니다.</dd>
+        <dt>지수 백오프</dt>
+        <dd>다시 보낼 때 대기 시간을 1초, 2초, 4초처럼 배로 늘리는 방식입니다.</dd>
+        <dt>캐시에서 읽은 토큰</dt>
+        <dd>앞서 처리해 저장해 둔 앞부분을 다시 쓸 때 잡히는 토큰입니다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <section class="radar">
+    <p class="section-label">레이더</p>
+    <p class="radar-note">학습 대상이 아니라 <b>인지 대상</b>입니다. 훑고 지나가세요 — 나중에 필요한 순간에 &ldquo;그거 있었지&rdquo;가 나오게 하는 것이 목적입니다.</p>
+
+    <div class="radar-group">
+      <h3>내가 쓰는 도구</h3>
+      <ul class="radar-list">
+        <li><a href="https://learn.chatgpt.com/docs/changelog">Codex CLI 0.180.0</a> — 오래 걸리는 MCP 작업을 끝까지 따라가며 진행 상황을 화면에 보여줍니다. 비대화 실행에서도 됩니다.</li>
+        <li>Codex CLI 0.180.0 — 자동 대화 압축이 새로 들어올 입력 길이까지 미리 셉니다. 컨텍스트 초과가 줄어듭니다.</li>
+        <li>Codex CLI 0.180.0 — 리눅스 샌드박스가 심볼릭 링크와 바인드 마운트를 거친 경로에도 권한을 제대로 적용하도록 고쳤습니다.</li>
+      </ul>
+    </div>
+
+    <div class="radar-group">
+      <h3>주변 생태계</h3>
+      <ul class="radar-list">
+        <li><a href="https://view.asiae.co.kr/article/2026122410162558264">예금보험공사 예솜AI</a> — 12월 24일 시작한 대화형 대국민 안내 서비스입니다. 공사 자료를 바탕으로 답하고 근거 출처를 함께 보여줍니다.</li>
+        <li><a href="https://www.ddaily.co.kr/page/view/2026121710354501469">업스테이지 솔라 미니 4.5</a> — GPU 한 장으로 돌릴 수 있는 국산 소형 언어 모델입니다(12월 9일 공개).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="status">
+    <span>기초 1건 · 레이더 5건 · 이미 전한 소식은 뺐습니다</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
