@@ -1,0 +1,556 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Brief 2026-12-29</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #eef0f4;
+    --surface: #ffffff;
+    --ink: #131722;
+    --ink-soft: #5b6472;
+    --signal: #c97a1a;
+    --signal-deep: #8a5313;
+    --signal-soft: #f3e3cc;
+    --line: rgba(19, 23, 34, 0.12);
+    --line-strong: rgba(19, 23, 34, 0.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1116;
+      --surface: #171b22;
+      --ink: #e7e9ee;
+      --ink-soft: #9aa3b2;
+      --signal: #f0b15c;
+      --signal-deep: #f5c685;
+      --signal-soft: rgba(240, 177, 92, 0.14);
+      --line: rgba(231, 233, 238, 0.14);
+      --line-strong: rgba(231, 233, 238, 0.24);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0e1116;
+    --surface: #171b22;
+    --ink: #e7e9ee;
+    --ink-soft: #9aa3b2;
+    --signal: #f0b15c;
+    --signal-deep: #f5c685;
+    --signal-soft: rgba(240, 177, 92, 0.14);
+    --line: rgba(231, 233, 238, 0.14);
+    --line-strong: rgba(231, 233, 238, 0.24);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans KR', 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  header.masthead .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1.headline {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+
+  .masthead .subhead {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .masthead .subhead b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .masthead .listen {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-radius: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .masthead .listen audio { width: 100%; }
+
+  article.item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 32px 28px;
+    margin-bottom: 32px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .tag.priority {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    background: var(--signal-soft);
+  }
+
+  h2.item-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 22px 0 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  article.item p {
+    margin: 0 0 4px;
+    max-width: 62ch;
+  }
+
+  article.item .for-you {
+    padding: 14px 16px;
+    background: var(--signal-soft);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  figure.diagram {
+    margin: 26px 0 6px;
+    padding: 18px 6px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  figure.diagram svg { width: 100%; height: auto; display: block; color: var(--ink-soft); }
+  figure.diagram .accent { color: var(--signal); }
+  figure.diagram text { font-family: 'IBM Plex Mono', monospace; fill: currentColor; }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .source-row {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .source-row a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .source-row .domain {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .addendum {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  ol.tri-summary {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  ol.tri-summary li {
+    margin-bottom: 6px;
+    max-width: 62ch;
+  }
+
+  dl.glossary {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  dl.glossary dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  dl.glossary dd {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+  }
+
+  /* 레이더 — 인지 채널. 본 브리프(학습 채널)와 시각적으로 명확히 구분되어야 한다:
+     카드가 아니라 목록, 강조색 없음, 본문보다 작은 글씨. 훑고 지나가는 영역이다. */
+  section.radar {
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  section.radar > p.radar-note {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .radar-group {
+    margin-bottom: 20px;
+  }
+
+  .radar-group h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  ul.radar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.radar-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 66ch;
+    color: var(--ink);
+  }
+
+  ul.radar-list li::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: var(--ink-soft);
+  }
+
+  ul.radar-list li a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  ul.radar-list li a:hover { border-bottom-color: var(--signal); }
+
+  footer.status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    article.item { padding: 24px 20px; }
+    h1.headline { font-size: 30px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>KNOWLEDGE BRIEF</span>
+      <span>2026-12-29 · 22:00</span>
+    </div>
+    <h1 class="headline">최신 버전을 깔아도 남는 구멍, 그리고 내 포트에 누가 닿는가</h1>
+    <p class="subhead">오늘 조사한 것 중 <b>지금 당신에게 학습 가치가 있다고 판단한 것</b>만 남겼습니다. 보안 소식 1건과 네트워크 기초 1건입니다.</p>
+    
+  </header>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">보안 · 도구를 붙이기 전에 볼 것</span>
+      <span class="tag">보안업체 분석 · 취약점 권고문</span>
+      <span class="tag">계속 바뀌는 중</span>
+    </div>
+
+    <h2 class="item-title">UI-TARS의 MCP 서버, 고친 코드가 배포되지 않아 최신 설치본도 뚫려 있다</h2>
+
+    <p class="section-label">WHAT</p>
+    <p>UI-TARS는 ByteDance가 공개한, AI가 컴퓨터를 조작하게 하는 에이전트입니다. 여기에 딸린 MCP 서버 몇 개에 심각한 결함이 있습니다. 보안업체 Pluto가 12월 28일 분석을 공개했습니다.</p>
+    <ul>
+      <li>HTTP 방식으로 켜면 모든 네트워크 주소에서 접속을 받습니다. 도움말에는 내 컴퓨터 전용처럼 적혀 있었습니다.</li>
+      <li>인증이 없습니다. 포트에 닿는 사람은 누구나 명령을 실행할 수 있습니다.</li>
+      <li>입력과 출력을 직접 잇는 stdio 방식은 영향이 없습니다.</li>
+      <li>GitHub 코드는 7월에 고쳐졌지만 npm에는 올라가지 않았습니다. 최신 버전을 설치해도 옛 코드가 깔립니다.</li>
+      <li>저장소는 11월에 보관 처리됐습니다. 새 배포를 기대하기 어렵습니다.</li>
+    </ul>
+    <p>권고문 자체는 8월에 나왔습니다. 달라진 것은 12월 26일 VulnCheck의 "실제 악용 확인" 목록에 올랐다는 점입니다. 이 날짜와 근거는 외부 추적 사이트를 거친 정보입니다. 피해 사례는 공개되지 않았습니다.</p>
+
+    <p class="section-label">WHY</p>
+    <p>"최신 버전으로 올리면 해결된다"는 상식이 통하지 않는 사례입니다. 코드가 고쳐진 것과 내가 내려받는 패키지가 고쳐진 것은 별개입니다.</p>
+    <p>고친 코드에도 구멍이 하나 남았다고 Pluto는 보고했습니다. 악성 웹페이지가 브라우저를 징검다리 삼아 내 컴퓨터의 서버를 부르는 방식입니다. 그래서 "내 컴퓨터에서만 받기"로 바꿔도 인증은 따로 필요합니다.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 210" role="img" aria-label="GitHub에서 고친 코드가 npm 패키지로 올라가지 않아 설치본은 여전히 취약하다">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="40" width="160" height="60" rx="4"/>
+          <rect x="240" y="40" width="160" height="60" rx="4"/>
+          <rect x="460" y="40" width="160" height="60" rx="4"/>
+          <path d="M400 70 H460"/>
+        </g>
+        <path class="accent" d="M180 70 H240" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+        <text class="accent" x="210" y="58" font-size="20" text-anchor="middle">✕</text>
+        <text x="100" y="66" font-size="13" text-anchor="middle">GitHub 코드</text>
+        <text x="100" y="86" font-size="12" text-anchor="middle">고침 (7월)</text>
+        <text x="320" y="66" font-size="13" text-anchor="middle">npm 패키지</text>
+        <text x="320" y="86" font-size="12" text-anchor="middle">옛 코드 그대로</text>
+        <text x="540" y="66" font-size="13" text-anchor="middle">내 컴퓨터</text>
+        <text x="540" y="86" font-size="12" text-anchor="middle">@latest 설치</text>
+        <text class="accent" x="210" y="130" font-size="12" text-anchor="middle">여기서 끊김</text>
+        <text x="320" y="175" font-size="12" text-anchor="middle">버전 번호만 봐서는 고쳐졌는지 알 수 없다</text>
+      </svg>
+      <figcaption>수정은 저장소에서 멈췄고, 사용자가 받는 패키지까지 오지 않았습니다.</figcaption>
+    </figure>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 강제 지점을 고를 때 두 가지를 봤습니다. 통제 대상이 고칠 수 없어야 하고, 실행이 반드시 지나가야 합니다. 이번 서버는 그 앞 단계가 비어 있습니다. 지나가는 길목에 확인하는 문이 아예 없습니다.</p>
+      <p>"백엔드에서 권한을 확인해야 한다"는 당신이 이미 즉답하는 원칙입니다. MCP 서버도 백엔드입니다. 내 노트북에서 돈다고 예외가 아닙니다.</p>
+      <p>당신의 작업 환경에도 MCP 서버가 여러 개 붙어 있습니다. 확인할 것은 세 가지입니다.</p>
+      <ul>
+        <li>이 서버는 stdio인가, 포트를 여는 HTTP인가.</li>
+        <li>포트를 연다면 어느 주소에서 받는가.</li>
+        <li>패키지의 마지막 배포일이 언제이고 저장소가 살아 있는가.</li>
+      </ul>
+      <p>AX 강의에서는 "공개 저장소의 MCP 서버를 설치하는 것은 남의 서버를 내 컴퓨터에 켜는 일"이라고 말하면 됩니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>UI-TARS를 쓰지 않는다면 이 제품을 더 팔 필요는 없습니다. 가져갈 것은 점검 순서입니다. 바로 아래 항목이 "어느 주소에서 받는가"를 설명합니다.</p>
+
+    <div class="source-row">
+      <a href="https://pluto.security/blog/cvss-10-in-bytedance/" target="_blank" rel="noopener">Pluto Security 원문 보기 →</a>
+      <span class="domain">pluto.security · <a href="https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution">VulnCheck 권고문</a></span>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>UI-TARS의 MCP 서버는 HTTP 모드에서 인증 없이 모든 주소의 접속을 받습니다.</li>
+        <li>GitHub 코드는 7월에 고쳤지만 npm에 배포되지 않아 최신 설치본도 취약합니다.</li>
+        <li>12월 26일 악용 확인 목록에 올랐고, 고친 코드에도 구멍이 남았다는 보고가 있습니다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>DNS rebinding</dt>
+        <dd>악성 사이트의 주소가 잠시 뒤 내 컴퓨터를 가리키게 바꾸는 수법입니다. 브라우저가 같은 사이트로 믿고 내 컴퓨터의 서버에 요청을 보냅니다.</dd>
+        <dt>0.0.0.0에서 받기</dt>
+        <dd>내 컴퓨터 전용이 아니라 모든 네트워크 입구에서 접속을 기다린다는 뜻입니다.</dd>
+        <dt>VulnCheck KEV</dt>
+        <dd>실제 악용이 확인된 취약점 목록입니다. 보안업체 VulnCheck이 미국 정부 목록과 별도로 운영합니다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="tag-row">
+      <span class="tag priority">네트워크 기초 · 위 사건과 이어짐</span>
+      <span class="tag">개념 정리</span>
+      <span class="tag">오래 가는 기초</span>
+    </div>
+
+    <h2 class="item-title">서브넷과 게이트웨이: 내가 연 포트에 누가 닿을 수 있는가</h2>
+
+    <p class="section-label">왜 지금 이걸 다루는지</p>
+    <p>위 사건의 위험 범위는 "포트에 닿는 사람"입니다. 그게 누구인지는 주소 두 개로 정해집니다. 서버가 어느 주소에서 받는가, 상대가 나와 같은 동네에 있는가.</p>
+
+    <p class="section-label">같은 동네와 동네 문</p>
+    <p>서브넷은 같은 동네입니다. 흔한 설정에서는 주소 앞 세 칸이 같으면 같은 동네입니다. 192.168.10.23과 192.168.10.57이 그렇습니다.</p>
+    <ul>
+      <li>같은 동네끼리는 직접 주고받습니다.</li>
+      <li>다른 동네로 갈 때는 게이트웨이에 맡깁니다. 게이트웨이는 동네 밖으로 나가는 문입니다.</li>
+      <li>그래서 문에 세운 방화벽은 같은 동네 안의 접속을 보지 못합니다.</li>
+    </ul>
+    <p>서버가 받는 주소는 따로 고릅니다.</p>
+    <ul>
+      <li>127.0.0.1: 내 컴퓨터 안에서만 받습니다.</li>
+      <li>0.0.0.0 또는 ::: 와이파이, 유선, VPN 등 내 모든 입구에서 받습니다.</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 250" role="img" aria-label="같은 서브넷의 컴퓨터는 게이트웨이를 거치지 않고 내 컴퓨터의 열린 포트에 직접 닿는다">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="20" width="390" height="200" rx="6" stroke-dasharray="5 5"/>
+          <rect x="30" y="80" width="140" height="70" rx="4"/>
+          <rect x="240" y="80" width="140" height="70" rx="4"/>
+          <rect x="425" y="80" width="80" height="70" rx="4"/>
+          <rect x="540" y="80" width="90" height="70" rx="4"/>
+          <path d="M310 150 V190 H465 V150"/>
+          <path d="M505 115 H540"/>
+        </g>
+        <path class="accent" d="M240 115 H170" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <path class="accent" d="M180 108 L170 115 L180 122" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <text x="30" y="44" font-size="12">같은 동네 192.168.10.x</text>
+        <text x="100" y="110" font-size="13" text-anchor="middle">내 노트북</text>
+        <text x="100" y="132" font-size="12" text-anchor="middle">0.0.0.0:8080</text>
+        <text x="310" y="110" font-size="13" text-anchor="middle">옆자리 노트북</text>
+        <text x="310" y="132" font-size="12" text-anchor="middle">.57</text>
+        <text class="accent" x="205" y="102" font-size="12" text-anchor="middle">직접</text>
+        <text x="465" y="120" font-size="12" text-anchor="middle">게이트웨이</text>
+        <text x="585" y="112" font-size="12" text-anchor="middle">다른 동네</text>
+        <text x="585" y="132" font-size="12" text-anchor="middle">인터넷</text>
+      </svg>
+      <figcaption>옆자리에서 오는 접속은 게이트웨이를 지나지 않습니다.</figcaption>
+    </figure>
+
+    <p class="section-label">FOR YOU</p>
+    <div class="for-you">
+      <p>당신은 강의장 네트워크 장애 때 "게이트웨이에 뭘 넣으면 되느냐"고 물었습니다. 게이트웨이 칸에는 동네 밖으로 나갈 때 거칠 문의 주소를 넣습니다. 이 문의 주소는 내 컴퓨터와 같은 동네 안에 있어야 합니다.</p>
+      <p>먼저 예측해 보세요. 강의장 와이파이에서 당신 노트북이 .23이고 수강생이 .57입니다.</p>
+      <ul>
+        <li>서버가 127.0.0.1:8080에서 받으면 수강생은 접속될까요?</li>
+        <li>0.0.0.0:8080으로 바꾸면 어떨까요?</li>
+        <li>다른 강의실의 192.168.20.x 컴퓨터는 어떨까요?</li>
+      </ul>
+      <p>답은 이렇습니다. 첫째는 안 됩니다. 둘째는 직접 닿습니다. 단, 내 컴퓨터 방화벽이나 와이파이의 기기 간 차단이 막을 수 있습니다. 셋째는 게이트웨이가 두 동네를 이어 주는지에 달렸습니다.</p>
+      <p>1분이면 확인할 수 있습니다. PowerShell에 <code>netstat -ano | findstr LISTENING</code>을 입력하세요. 각 줄의 왼쪽 주소가 0.0.0.0이나 [::]이면 바깥에 열린 후보이고, 127.0.0.1이나 [::1]이면 내 컴퓨터 전용입니다.</p>
+    </div>
+
+    <p class="section-label">LEARN</p>
+    <p>서브넷 마스크 계산까지 갈 필요는 없습니다. "어디서 받는가"와 "상대가 같은 동네인가"를 말할 수 있으면 충분합니다. 위에서 본 브라우저 징검다리는 내 컴퓨터 전용 주소도 뚫으므로, 인증은 여전히 필요합니다.</p>
+
+    <div class="addendum">
+      <p class="section-label">3줄 요약</p>
+      <ol class="tri-summary">
+        <li>서브넷은 직접 주고받는 구역이고, 게이트웨이는 다른 구역으로 나가는 문입니다.</li>
+        <li>같은 서브넷의 접속은 게이트웨이를 거치지 않아 그곳의 방화벽이 보지 못합니다.</li>
+        <li>127.0.0.1은 내 컴퓨터 전용이고, 0.0.0.0이나 ::은 모든 입구에서 받습니다.</li>
+      </ol>
+    </div>
+
+    <div class="addendum">
+      <p class="section-label">용어 해설</p>
+      <dl class="glossary">
+        <dt>:: (콜론 두 개)</dt>
+        <dd>IPv6에서 0.0.0.0에 해당합니다. 모든 입구에서 연결을 받는다는 뜻입니다.</dd>
+        <dt>LISTENING</dt>
+        <dd>netstat에 나오는 상태입니다. 프로그램이 포트를 열고 접속을 기다린다는 뜻입니다.</dd>
+        <dt>기기 간 차단</dt>
+        <dd>같은 와이파이에 붙은 기기끼리 통신하지 못하게 막는 공유기 설정입니다.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <section class="radar">
+    <p class="section-label">레이더</p>
+    <p class="radar-note">학습 대상이 아니라 <b>인지 대상</b>입니다. 훑고 지나가세요 — 나중에 필요한 순간에 &ldquo;그거 있었지&rdquo;가 나오게 하는 것이 목적입니다.</p>
+
+    <div class="radar-group">
+      <h3>내가 쓰는 도구</h3>
+      <ul class="radar-list">
+        <li>MCP 공식 참조 Git 서버(mcp-server-git) — 저장소 설정에 적힌 프로그램이 병합·브랜치 도구 호출 때 실행되는 결함. <a href="https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3r4g-w7c3-fqrx">2026.12.5에서 수정</a></li>
+        <li>Claude Code 2.1.354 — Sonnet 5.6은 환경 설정으로 생각 기능을 끄는 값을 넣으면 오류를 냅니다. 해당 설정을 빼거나 Sonnet 5.5를 고정해야 합니다. <a href="https://code.claude.com/docs/en/changelog">공식 변경 기록</a></li>
+        <li>Codex CLI 0.180.0 — 비대화형 실행에서 저장된 기억을 읽을지 호출마다 정할 수 있습니다. <a href="https://learn.chatgpt.com/docs/changelog">공식 변경 기록</a></li>
+      </ul>
+    </div>
+
+    <div class="radar-group">
+      <h3>주변 생태계</h3>
+      <ul class="radar-list">
+        <li>Gemini Helium — 구글이 12월 18일 낸 더 빠른 모델. 토큰 단가는 Gemini 4 Hydrogen과 같고, 코딩 작업 비용이 20~30% 낮다는 것은 구글 추정입니다. <a href="https://finance.yahoo.com/technology/article/google-rolls-out-a-faster-cheaper-gemini-model-as-the-ai-race-shifts-to-price-160000046.html">기사</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="status">
+    <span>보안 1건 · 기초 1건 · 레이더 4건 · 반복 보도와 광고성 자료는 제외</span>
+    <span>Knowledge Agent v0.1</span>
+  </footer>
+
+</div>
